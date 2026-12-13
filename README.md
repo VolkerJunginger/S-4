@@ -23,15 +23,13 @@ regression is pending. This is an independent community extension.
 
 ## Integrity and provenance
 
-The installation ZIP is the previously verified distribution, unchanged:
+The English installation ZIP includes the supplied PDF manual. The native binaries and runtime scripts remain unchanged from the verified0.2.23 build. This documentation/localisation edition has SHA-256:
 
 ```
-a867943491fd70cdf0729d74db74e468d4a0aa978f5d802f0100dbee624869e5
+0e52ddb14eef51abcf55947cd8490173dcae7c83aeb9f06bcdd619b65b92319b
 ```
 
-Its `DELIVERY.json` records member hashes. `Nachweise/Original-ARM-Paket.zip`
-contains the original ARM package, its manifest, corresponding sources and
-licences. Use the site’s SHA256SUMS for all published files.
+Its `DELIVERY.json` records member hashes. `Sources/Link-0.2.23-Sources-EN.tar.gz` contains corresponding sources and licences. `Verification/` retains original binary-build evidence. The package README and all folder names are English. Use the site’s SHA256SUMS for all published files.
 
 The Launcher images are compiled UI renders with example values, not hardware
 photographs. The design follows the ESC_CODE OP-1 pages, with Helvetica typography
