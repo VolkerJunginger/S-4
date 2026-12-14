@@ -21,8 +21,8 @@
       <p class="eyebrow">TORSO S-4</p>
       <h1 id="title">LINK AUDIO BRIDGE</h1>
       <p class="lead">Ableton Link tempo, transport and stereo audio for the S-4, over USB and Wi-Fi.</p>
-      <div class="actions"><a class="button" href="downloads/LINK-AUDIO-BRIDGE-0.2.23-Installation-EN.zip" download>Download ZIP</a><a href="manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf">Manual (PDF)</a><a href="SHA256SUMS">Checksums</a></div>
-      <p class="meta">0.2.23 · 6.2 MiB · S-4 OS 2.2.0 · Community test build</p>
+      <div class="actions"><a class="button" href="downloads/LINK-AUDIO-BRIDGE-0.2.23-Install-EN.zip" download>Download ZIP</a><a href="manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf">Manual (PDF)</a><a href="SHA256SUMS">Checksums</a></div>
+      <p class="meta">0.2.23 · 2.7 MiB · S-4 OS 2.2.0 · Community test build</p>
       <details class="build-status"><summary>Build status</summary><p>Version 0.2.22, including Move USB, was confirmed on the user’s setup. Version 0.2.23 passed software and ARM checks; its device regression remains pending.</p></details>
     </div>
     <figure><img src="assets/connection.png" alt="Link Launcher Connection settings" width="920" height="592"><figcaption>Launcher interface render; example values.</figcaption></figure>
@@ -47,7 +47,7 @@
       <li><strong>Install the bundled Launcher.</strong> Copy the contents of <code>USB-Installer</code> to the separate FAT32 stick, with <code>s4diagnostics</code> and <code>launcher</code> at its top level. If Launcher 1.4.2.92 is already installed, copy <code>Optional/FORCE</code> into <code>launcher</code> on the stick. Do not force over a newer Launcher. Power on the S-4 and insert the stick; wait until the Launcher menu returns before removing it or switching off.</li>
       <li><strong>Enable Link.</strong> Open Link in the Launcher. Turn on Link and Audio sharing; enable Tempo sync and Start / stop as needed. Restart once after initial activation. Follow the settings below to connect and select audio.</li>
     </ol>
-    <p class="note">Installer files belong on the separate stick, not on the S-4 data drive. The supplied adapted Launcher includes Link; the unmodified upstream Launcher alone does not. The ZIP includes the English guide, PDF manual, removal files, licences and corresponding sources.</p>
+    <p class="note">Installer files belong on the separate stick, not on the S-4 data drive. The supplied adapted Launcher includes Link; the unmodified upstream Launcher alone does not. The ZIP includes installation files, a short English guide and the PDF manual.</p>
   </section>
 
   <section id="use" aria-labelledby="use-title">
@@ -64,12 +64,12 @@
     <h2 id="help-title">Troubleshooting</h2>
     <details><summary>No audio</summary><p>Enable Audio sharing on the S-4 and Link Audio on the source. Press SELECT, check Active and the S-4 track level. For dropouts, increase Latency. USB connection = None usually means no supported USB peer; check Host mode, the cable and any requested restart.</p></details>
     <details><summary>Sync does not follow</summary><p>Check Tempo sync, Tempo source and Start / stop in the Launcher, then the peer’s sync option. Keep S-4 MIDI Clock In, Clock Out and Start/Stop enabled. A loaded Bridge is not required for sync.</p></details>
-    <details><summary>Installation, updates and removal</summary><p>Check USER mode in S-4 Tools and the plugin folder under PLUGINS. For Launcher installation errors, read launcher-preflight.log and launcher-install.log on the stick. Save and unload the Bridge before updating its files; fully restart afterward. Keep older plugin folders needed by projects.</p><p>Remove Link with MOD + HEXAGON in the Launcher. To remove the entire Launcher, use Options → Restore factory boot. See the PDF manual and package README for recovery instructions.</p></details>
+    <details><summary>Installation, updates and removal</summary><p>Check USER mode in S-4 Tools and the plugin folder under PLUGINS. For Launcher installation errors, read launcher-preflight.log and launcher-install.log on the stick. Save and unload the Bridge before updating its files; fully restart afterward. Keep older plugin folders needed by projects.</p><p>Remove Link with MOD + HEXAGON in the Launcher. To remove the entire Launcher, use Options → Restore factory boot. The separate recovery archive described in the PDF is not included in the installation ZIP.</p></details>
   </section>
 
   <section class="credits" id="credits" aria-labelledby="credits-title">
     <h2 id="credits-title">Credits</h2>
-    <p>Volker Junginger / ESC_CODE. Built on <a href="https://github.com/oneslywriter/s4tools">s4tools</a>, <a href="https://github.com/desolationjones/s4launcher">S4 Launcher</a>, <a href="https://github.com/Ableton/link/tree/Link-4.1.1">Ableton Link 4.1.1</a> and <a href="https://puredata.info/">Pure Data</a>. Licences and corresponding sources are included in the download.</p>
+    <p>Volker Junginger / ESC_CODE. Built on <a href="https://github.com/oneslywriter/s4tools">s4tools</a>, <a href="https://github.com/desolationjones/s4launcher">S4 Launcher</a>, <a href="https://github.com/Ableton/link/tree/Link-4.1.1">Ableton Link 4.1.1</a> and <a href="https://puredata.info/">Pure Data</a>. Licences remain with the components. <a href="sources/Link-0.2.23-Sources-EN.tar.gz">Corresponding sources</a> are available separately.</p>
     <p>Independent community extension; not made or supported by Torso Electronics or Ableton.</p>
   </section>
 </main>
