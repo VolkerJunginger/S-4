@@ -32,7 +32,7 @@ The English installation ZIP includes the supplied PDF manual. The native binari
 Its `DELIVERY.json` records member hashes. `Sources/Link-0.2.23-Sources-EN.tar.gz` contains corresponding sources and licences. `Verification/` retains original binary-build evidence. The package README and all folder names are English. Use the site’s SHA256SUMS for all published files.
 
 The Launcher images are compiled UI renders with example values, not hardware
-photographs. The design follows the ESC_CODE OP-1 pages, with Helvetica typography
+photographs. The page uses a monochrome layout, concise installation instructions, Helvetica typography
 and the original ESC_CODE logo. The page uses no scripts, external fonts or trackers.
 
 ## Credits

@@ -3,102 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ableton Link and Link Audio for Torso S-4. Sync tempo and transport, receive Move or OP-1 audio over USB, and send S-4 tracks to Live over Wi-Fi.">
-<meta name="theme-color" content="#101116">
+<meta name="description" content="LINK AUDIO BRIDGE for Torso S-4. Features, download and installation.">
+<meta name="theme-color" content="#101010">
 <title>LINK AUDIO BRIDGE · Torso S-4 · ESC_CODE</title>
 <link rel="icon" href="assets/esc-code.png" type="image/png">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="link.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="header wrap">
-  <a class="brand" href="#top" aria-label="ESC_CODE home"><img src="assets/esc-code.png" alt="ESC_CODE" width="42" height="24"></a>
-  <nav aria-label="Page sections"><a href="#features">Features</a><a href="#install">Install</a><a href="#controls">Controls</a><a href="#help">Help</a><a href="https://volkerjunginger.github.io/OP-1/">OP-1 devices ↗</a></nav>
+  <a class="brand" href="#top" aria-label="ESC_CODE"><img src="assets/esc-code.png" alt="ESC_CODE" width="42" height="24"></a>
+  <nav aria-label="Page sections"><a href="#features">Functions</a><a href="#install">Installation</a><a href="#use">Use</a><a href="manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf">Manual</a></nav>
 </header>
 <main class="wrap" id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="intro">
-      <p class="eyebrow">ABLETON LINK FOR TORSO S-4</p>
-      <h1 id="hero-title">LINK<span>AUDIO BRIDGE</span></h1>
-      <p class="lede">Share tempo and transport. Bring Move or OP-1 audio straight into an S-4 track over USB. Send the S-4 mix or individual tracks to Live over Wi-Fi.</p>
-      <div class="actions"><a class="button primary" href="downloads/LINK-AUDIO-BRIDGE-0.2.23-Installation-EN.zip" download>Download installation ZIP ↘</a><a class="button" href="#install">Installation guide ↓</a><a class="text-link" href="manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf">Manual (PDF) ↗</a></div>
-      <p class="download-meta">0.2.23 · 6.2 MiB · Community test build</p>
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">TORSO S-4</p>
+      <h1 id="title">LINK AUDIO BRIDGE</h1>
+      <p class="lead">Ableton Link tempo, transport and stereo audio for the S-4, over USB and Wi-Fi.</p>
+      <div class="actions"><a class="button" href="downloads/LINK-AUDIO-BRIDGE-0.2.23-Installation-EN.zip" download>Download ZIP</a><a href="manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf">Manual (PDF)</a><a href="SHA256SUMS">Checksums</a></div>
+      <p class="meta">0.2.23 · 6.2 MiB · S-4 OS 2.2.0 · Community test build</p>
+      <details class="build-status"><summary>Build status</summary><p>Version 0.2.22, including Move USB, was confirmed on the user’s setup. Version 0.2.23 passed software and ARM checks; its device regression remains pending.</p></details>
     </div>
-    <div class="hero-visual">
-      <figure><img src="assets/connection.png" alt="Link Launcher Connection page: Link, Link network, USB port and USB connection" width="920" height="592"><figcaption>LAUNCHER / CONNECTION · RENDERED UI PREVIEW</figcaption></figure>
-      <div class="session-strip"><span>MOVE / OP-1 <b>USB</b></span><strong>S-4</strong><span>ABLETON LIVE <b>WI-FI</b></span></div>
-      <p class="note">A direct USB instrument and a Wi-Fi Link session can stay connected at the same time.</p>
+    <figure><img src="assets/connection.png" alt="Link Launcher Connection settings" width="920" height="592"><figcaption>Launcher interface render; example values.</figcaption></figure>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <h2 id="features-title">Functions</h2>
+    <dl class="function-list">
+      <div><dt>Sync</dt><dd>Follow Link tempo or publish S-4 project tempo. Share start/stop with capable peers. No Bridge device is needed for sync.</dd></div>
+      <div><dt>Receive</dt><dd>Select a stereo stream in LINK AUDIO BRIDGE and process it through an S-4 track. Separate instances can receive different streams.</dd></div>
+      <div><dt>Send</dt><dd>Send Main, selected tracks, all four tracks, or tracks plus Main to Live. Sending and receiving can run together.</dd></div>
+      <div><dt>Connect</dt><dd>Move 2.0+ through its USB-C port, or an original OP-1 with <a href="https://volkerjunginger.github.io/OP-1/sync.html">SYNC</a>. Live connects over the same Wi-Fi network. One USB peer and Wi-Fi can stay connected together.</dd></div>
+    </dl>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Installation</h2>
+    <p>You need a computer with Chrome or Edge, a USB data cable and a separate FAT32 USB stick with a suitable adapter. Save and back up projects and samples first.</p>
+    <ol class="steps">
+      <li><strong>Enable USER plugins.</strong> Connect the S-4 to the computer in USB storage mode. In <a href="https://slywriter.net/s4tools/">S-4 Tools</a>, open Plugins and run installation to enable experimental mode. Skip this if USER plugins already work. If the S-4 is a USB host, first select <strong>USB port = Computer</strong> in the Launcher and restart.</li>
+      <li><strong>Copy the Bridge.</strong> Unpack the download. Copy <code>LINK AUDIO BRIDGE.torsoplugin</code> from <code>S4-Drive/PLUGINS</code> to <code>PLUGINS</code> on the S-4 data drive. Eject the drive, leave storage mode, switch off and disconnect from the computer.</li>
+      <li><strong>Install the bundled Launcher.</strong> Copy the contents of <code>USB-Installer</code> to the separate FAT32 stick, with <code>s4diagnostics</code> and <code>launcher</code> at its top level. If Launcher 1.4.2.92 is already installed, copy <code>Optional/FORCE</code> into <code>launcher</code> on the stick. Do not force over a newer Launcher. Power on the S-4 and insert the stick; wait until the Launcher menu returns before removing it or switching off.</li>
+      <li><strong>Enable Link.</strong> Open Link in the Launcher. Turn on Link and Audio sharing; enable Tempo sync and Start / stop as needed. Restart once after initial activation. Follow the settings below to connect and select audio.</li>
+    </ol>
+    <p class="note">Installer files belong on the separate stick, not on the S-4 data drive. The supplied adapted Launcher includes Link; the unmodified upstream Launcher alone does not. The ZIP includes the English guide, PDF manual, removal files, licences and corresponding sources.</p>
+  </section>
+
+  <section id="use" aria-labelledby="use-title">
+    <h2 id="use-title">Use</h2>
+    <div class="use-grid">
+      <div><h3>Connection</h3><p>For Move or OP-1, select <strong>USB port = Host</strong> and perform any requested restart. Use Move’s USB-C port, not USB-A. Enable Link Audio on the source. Select <strong>Link network = USB + Wi-Fi</strong> for USB and Live together.</p><p class="note">Host mode uses the shared S-4 USB port; computer audio, MIDI and storage require Computer mode.</p></div>
+      <div><h3>Tempo and transport</h3><p>Choose <strong>Tempo source = Link</strong> to follow the session, or <strong>S-4</strong> to publish project tempo. Enable S-4 <strong>MIDI Clock In</strong>, <strong>Clock Out</strong> and <strong>Start/Stop</strong>, plus the peer’s start/stop sync option. Clock In is needed in both tempo modes. The original OP-1 running SYNC follows transport.</p></div>
+      <div><h3>Receive audio</h3><p>Load <strong>MATERIAL → USER → LINK AUDIO BRIDGE</strong>. Turn <strong>Source</strong>, then press triangle <strong>SELECT</strong>. <strong>Active</strong> shows the subscribed source. Choose Off and press SELECT to stop reception.</p><p class="note">Each instance starts Off until confirmed. Latency starts at 100 ms; lower it only if reception stays stable.</p></div>
+      <div><h3>Send audio</h3><p>Set Launcher <strong>Send audio</strong> to Main or the required tracks. In Live, select the S-4 stream as an audio-track input. To send a physical S-4 input, route it through a track with <strong>MATERIAL = BYPASS</strong> and send that track; track effects remain in the path. Keep a received return out of its own sending source to avoid feedback.</p></div>
     </div>
   </section>
-  <div class="compat"><span>BEFORE YOU INSTALL</span><p>S-4 OS 2.2.0 · USER plugins via S-4 Tools · Bundled S4 Launcher with Link</p></div>
 
-  <section class="feature-section" id="features" aria-label="Features">
-    <div class="feature-grid">
-      <article><span class="feature-number">01</span><h3>Shared tempo</h3><p>Follow the Link session or use the S-4 project as the tempo source. Tempo sync works globally, with no Bridge device loaded.</p></article>
-      <article><span class="feature-number">02</span><h3>Start and stop</h3><p>Enable shared transport so the S-4 and capable Link peers such as Live can start and stop together. The original OP-1 running SYNC follows transport.</p></article>
-      <article><span class="feature-number">03</span><h3>Audio into the S-4</h3><p>Choose an advertised stereo stream in LINK AUDIO BRIDGE. Process it through the S-4 track. Use separate instances for different streams.</p></article>
-      <article><span class="feature-number">04</span><h3>S-4 audio into Live</h3><p>Send the main mix, one track, all four tracks, or tracks plus Main. Receive and send can run together.</p></article>
-    </div>
+  <section id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Troubleshooting</h2>
+    <details><summary>No audio</summary><p>Enable Audio sharing on the S-4 and Link Audio on the source. Press SELECT, check Active and the S-4 track level. For dropouts, increase Latency. USB connection = None usually means no supported USB peer; check Host mode, the cable and any requested restart.</p></details>
+    <details><summary>Sync does not follow</summary><p>Check Tempo sync, Tempo source and Start / stop in the Launcher, then the peer’s sync option. Keep S-4 MIDI Clock In, Clock Out and Start/Stop enabled. A loaded Bridge is not required for sync.</p></details>
+    <details><summary>Installation, updates and removal</summary><p>Check USER mode in S-4 Tools and the plugin folder under PLUGINS. For Launcher installation errors, read launcher-preflight.log and launcher-install.log on the stick. Save and unload the Bridge before updating its files; fully restart afterward. Keep older plugin folders needed by projects.</p><p>Remove Link with MOD + HEXAGON in the Launcher. To remove the entire Launcher, use Options → Restore factory boot. See the PDF manual and package README for recovery instructions.</p></details>
   </section>
 
-  <section class="device" id="connections" aria-labelledby="connections-title">
-    <div class="device-copy"><p class="eyebrow">USB + WI-FI</p><h2 id="connections-title">Choose your connection.</h2><p>After installation, direct USB audio needs no computer. Set <strong>USB port = Host</strong> in the Launcher and perform any requested restart.</p>
-      <ul><li><strong>Move:</strong> use its <strong>USB-C</strong> port and a data cable. Software 2.0 or later and Link enabled are required. Move’s USB-A port is not this network connection.</li><li><strong>Original OP-1:</strong> enable Link and Link Audio in the <a class="inline-link" href="https://volkerjunginger.github.io/OP-1/sync.html">SYNC modification</a>. A stock original OP-1 does not provide Link Audio.</li><li><strong>Ableton Live:</strong> join the same local network and enable Link and Link Audio in a compatible Live version.</li></ul>
-      <p class="note">The S-4 manages one USB network peer at a time. In Host mode, the shared S-4 USB connection is unavailable for computer audio, MIDI and storage. Use Computer mode to reconnect to a computer.</p>
-    </div>
-    <div class="signal"><h3>DIRECT INSTRUMENT + LIVE</h3><ol><li><strong>Move or OP-1</strong><span aria-hidden="true">↔</span><strong>S-4 USB Host</strong></li><li><strong>S-4 Wi-Fi</strong><span aria-hidden="true">↔</span><strong>Ableton Live</strong></li></ol><p class="note">Choose <strong>Link network = USB + Wi-Fi</strong>. Joining the same session does not automatically forward audio: select the stream to receive and configure a send when needed.</p></div>
+  <section class="credits" id="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Credits</h2>
+    <p>Volker Junginger / ESC_CODE. Built on <a href="https://github.com/oneslywriter/s4tools">s4tools</a>, <a href="https://github.com/desolationjones/s4launcher">S4 Launcher</a>, <a href="https://github.com/Ableton/link/tree/Link-4.1.1">Ableton Link 4.1.1</a> and <a href="https://puredata.info/">Pure Data</a>. Licences and corresponding sources are included in the download.</p>
+    <p>Independent community extension; not made or supported by Torso Electronics or Ableton.</p>
   </section>
-
-  <section class="guide" id="install" aria-labelledby="install-title">
-    <div class="section-heading"><p class="eyebrow">INSTALLATION / NO DEVELOPMENT TOOLS</p><h2 id="install-title">Two copies. Then connect.</h2><p>Use a computer with Chrome or Edge, a USB data cable, and a separate FAT32 USB stick with an adapter suitable for the S-4. No compiler, development checkout or terminal command is needed.</p></div>
-    <aside class="callout"><strong>Save and back up your projects and samples first.</strong> This independent community extension uses experimental USER plugins. The installer checks for S-4 OS 2.2.0. Version 0.2.22, including Move USB, was confirmed on the user’s setup; 0.2.23 adds audited USB recovery fixes and passed software and ARM checks. A full device regression of 0.2.23 is still pending.</aside>
-    <div class="install-step"><div class="step-marker">01</div><div><h3>Download and unpack</h3><p><a class="inline-link" href="downloads/LINK-AUDIO-BRIDGE-0.2.23-Installation-EN.zip" download>Download the complete installation package</a>. It includes the adapted Launcher, Bridge plugin, removal package, licences and corresponding sources.</p><div class="folder-grid"><div><code>S4-Drive/PLUGINS</code><span>Copy to the S-4 data drive.</span></div><div><code>USB-Installer</code><span>Copy its contents to a separate installer stick.</span></div></div><p class="note">The S-4 data drive contains PROJECTS and SAMPLES. It is not the installer stick. The package includes this installation guide in English, a README and the PDF manual.</p></div></div>
-    <div class="install-step"><div class="step-marker">02</div><div><h3>Enable USER plugins and copy the Bridge</h3><ol><li>If the S-4 is already a USB host, choose <strong>Link → Connection → USB port = Computer</strong> and restart.</li><li>Connect it to the computer and enable <strong>USB storage mode</strong> on the S-4.</li><li>Open <a class="inline-link" href="https://slywriter.net/s4tools/">S-4 Tools</a> in Chrome or Edge. Under <strong>Plugins</strong>, run installation and select the S-4 drive. This enables experimental mode. Skip this step if USER plugins already work.</li><li>Copy the entire <code>LINK AUDIO BRIDGE.torsoplugin</code> folder from <code>S4-Drive/PLUGINS</code> into <code>PLUGINS</code> on the S-4 drive. Keep its name and contents unchanged.</li><li>Eject the drive, leave USB storage mode, switch the S-4 off and disconnect it from the computer.</li></ol><p class="note">For an update, save projects and unload the Bridge before replacing its files; fully restart afterward. Keep older ESC_LINK_RECEIVER folders used by existing projects.</p></div></div>
-    <div class="install-step"><div class="step-marker">03</div><div><h3>Install the Launcher with Link</h3><ol><li>Copy the <strong>contents</strong> of <code>USB-Installer</code> to a separate FAT32 stick. <code>s4diagnostics</code> and the <code>launcher</code> folder must sit directly at its top level.</li><li>If Launcher <strong>1.4.2.92</strong> is already installed, also copy the supplied <code>Optional/FORCE</code> file into <code>launcher</code> on the stick. Otherwise the same Launcher version, including this Link update, is skipped. Do not force this package over a newer Launcher.</li><li>Turn the S-4 on and connect the installer stick. Installation starts automatically. Wait until the Launcher menu returns before removing the stick or switching off; this can take several minutes.</li><li>Configure Wi-Fi under <strong>Wireless Setup</strong> if needed.</li></ol><p class="note">The supplied adapted Launcher includes the Link service. The unmodified upstream Launcher alone does not. Installer files belong on the separate stick, not on the S-4 data drive.</p></div></div>
-    <div class="install-step"><div class="step-marker">04</div><div><h3>Enable Link, sync and audio</h3><ol><li>Open <strong>Link</strong> in the Launcher. On <strong>Connection</strong>, turn Link on. Choose <strong>USB + Wi-Fi</strong> to keep a USB instrument and Live connected together.</li><li>For direct Move or OP-1 USB, set <strong>USB port = Host</strong> and perform any requested restart.</li><li>On <strong>Sync</strong>, enable <strong>Tempo sync</strong> and <strong>Start / stop</strong>. Set <strong>Tempo source = Link</strong> to follow the session, or <strong>S-4</strong> to publish project tempo.</li><li>On <strong>Audio</strong>, enable <strong>Audio sharing</strong>. Apply changes. Restart once after first enabling the integration so the MIDI hook loads in the S-4 app.</li><li>In the S-4 settings, enable <strong>MIDI Clock In</strong>, <strong>Clock Out</strong> and the corresponding <strong>Start/Stop</strong> inputs and outputs. Keep Clock In on even with Tempo source = S-4. Enable the peer’s start/stop sync option too.</li></ol></div></div>
-    <div class="install-step"><div class="step-marker">05</div><div><h3>Select a stream and play</h3><ol><li>Enable Link Audio on the source instrument or in Live, and start playing audio.</li><li>In an S-4 track, load <strong>MATERIAL → USER → LINK AUDIO BRIDGE</strong>.</li><li>Turn <strong>Source</strong> to the desired stream, then press the triangle button labelled <strong>SELECT</strong>. <strong>Active</strong> shows the source actually subscribed.</li><li>Start with the default <strong>100 ms</strong> buffer. Check audio, tempo, start/stop and USB reconnection before relying on the setup.</li></ol></div></div>
-  </section>
-
-  <section class="device reverse" id="transport" aria-labelledby="transport-title">
-    <div class="device-copy"><p class="eyebrow">GLOBAL SYNC</p><h2 id="transport-title">Tempo without a device.</h2><p>The Launcher integration handles clock and transport centrally. You can synchronise an S-4 project without loading LINK AUDIO BRIDGE.</p><ul><li><strong>Tempo source:</strong> Link follows the shared session; S-4 publishes changes made to the project tempo.</li><li><strong>Start / stop:</strong> bidirectional with capable peers. Set the shared start grid in beats; use Clock offset only when timing needs calibration.</li><li><strong>No extra triggers:</strong> loading a Bridge or selecting a source does not send an extra start/stop command.</li><li><strong>MIDI stays available:</strong> notes, CC and SysEx continue on supported ports. Competing MIDI clock/transport inputs are filtered while Link owns sync.</li></ul><p class="note">Link does not carry MIDI notes or CC. Shared transport is not arrangement seeking or sample-accurate playback-position synchronisation.</p></div>
-    <figure><img src="assets/sync.png" alt="Launcher Sync page with tempo source, start/stop, start grid and clock offset settings" width="920" height="592" loading="lazy"><figcaption>LAUNCHER / SYNC · RENDERED UI PREVIEW</figcaption></figure>
-  </section>
-
-  <section class="controls-section" id="controls" aria-labelledby="controls-title">
-    <div class="section-heading"><p class="eyebrow">LINK AUDIO BRIDGE / MATERIAL</p><h2 id="controls-title">Choose. Confirm. Listen.</h2><p>Source browses the live list. SELECT applies the choice. Active reports the actual subscription. Browsing alone never changes the incoming audio.</p></div>
-    <div class="table-scroll"><table><caption>Bridge controls</caption><thead><tr><th scope="col">Position</th><th scope="col">Label</th><th scope="col">Function</th></tr></thead><tbody>
-      <tr><th scope="row">1</th><td>Active</td><td>Shows the subscribed source. An indicator, not an on/off switch.</td></tr>
-      <tr><th scope="row">2</th><td>Latency</td><td>Sets this instance’s receive buffer. Initialises at 100 ms on load.</td></tr>
-      <tr><th scope="row">3</th><td>Network</td><td>Reports backend and network availability.</td></tr>
-      <tr><th scope="row">4</th><td>Receive</td><td>Reports reception state.</td></tr>
-      <tr><th scope="row">5</th><td>Source</td><td>Browses currently advertised streams, plus Off.</td></tr>
-      <tr><th scope="row">6–7</th><td>Unused</td><td>No assigned controls.</td></tr>
-      <tr><th scope="row">8</th><td>Buffer</td><td>Shows priming, healthy reception or gaps.</td></tr>
-      <tr><th scope="row">Triangle</th><td>SELECT</td><td>Applies Source. Choose Off and press SELECT to stop reception.</td></tr>
-    </tbody></table></div>
-    <div class="detail-grid"><article><h3>A source list that stays current</h3><p>Missing entries are removed. A list reorder does not retune an active stream. If its source disappears, the Bridge stays silent and can resume when the same channel ID returns. A newly loaded instance starts Off until you confirm a source.</p></article><article><h3>Buffer per instance</h3><p><strong>10 · 15 · 20 · 50 · 100 · 150 · 200 · 250 · 300 · 400 · 500 ms</strong></p><p>Each instance has its own setting. A change re-primes its buffer and may briefly interrupt audio. This is receive buffering, not total round-trip latency. Start at 100 ms and reduce it only if your setup remains stable.</p></article></div>
-  </section>
-
-  <section class="device" id="routing" aria-labelledby="routing-title">
-    <div class="device-copy"><p class="eyebrow">RECEIVE + SEND</p><h2 id="routing-title">Make the S-4 part of the signal.</h2><p>Receive a main stereo stream or an advertised individual stream. Multiple Bridge instances can use different sources and buffers; up to eight instances and 32 live sources are supported.</p><p>In the Launcher, <strong>Send audio</strong> offers <strong>main</strong>, <strong>track1–track4</strong>, <strong>tracks</strong> (all four) or <strong>all</strong> (tracks plus Main). Select the S-4 stream as an audio-track input in Live and enable monitoring or recording.</p><h3>Send the physical S-4 inputs</h3><ol><li>Route a physical input to an S-4 track in audio settings.</li><li>Select <strong>MATERIAL = BYPASS</strong> on that track.</li><li>Set Launcher Send audio to that track.</li><li>Receive the corresponding S-4 Track stream in Live.</li></ol><p class="note">The signal passes through the track effects. There is no separate raw physical-input send. When sending and receiving together, keep the received return out of its own source to avoid feedback.</p></div>
-    <figure><img src="assets/audio.png" alt="Launcher Audio page with Audio sharing and Send audio set to main" width="920" height="592" loading="lazy"><figcaption>LAUNCHER / AUDIO · RENDERED UI PREVIEW</figcaption></figure>
-  </section>
-
-  <section class="help-section" id="help" aria-labelledby="help-title">
-    <div class="section-heading"><p class="eyebrow">QUICK ANSWERS</p><h2 id="help-title">When something is missing.</h2></div>
-    <details><summary>USB connection says None</summary><p>Check USB port = Host, perform any requested restart and use a data cable. Move connects through USB-C. Connect only one USB network peer. For OP-1, enable SYNC’s Link and Link Audio.</p></details>
-    <details><summary>Move is waiting for DHCP</summary><p>Reconnect or restart Move and check its power and cable. The normal progression is “Move: waiting for DHCP” followed by “Move ready” with an address. The S-4 obtains an address from Move without replacing its Wi-Fi default route or DNS.</p></details>
-    <details><summary>A source is listed but there is no sound</summary><p>Press SELECT and check Active. Make sure the peer is playing and its Link Audio output is enabled. Check S-4 track level and routing. A newly loaded Bridge starts Off. Source-missing means the subscribed stream disappeared.</p></details>
-    <details><summary>Buffer reports Priming, Net-gaps or Local-gaps</summary><p>Priming means the buffer is filling. OK means no gap warning in the reporting interval. Net-gaps indicates missing timeline frames at network reception; Local-gaps means the plugin’s shared audio ring ran short. No-data means no usable audio is arriving. Increase Latency and check wireless reception. These are status estimates, not exact packet-loss measurements.</p></details>
-    <details><summary>Tempo or transport does not follow</summary><p>Check Launcher Tempo sync, Tempo source and Start / stop, then the peer’s start/stop sync option. Enable the S-4’s MIDI Clock In, Clock Out and Start/Stop. Clock In is needed even when S-4 supplies tempo. You do not need a loaded Bridge for clock or transport.</p></details>
-    <details><summary>The Bridge or Link menu is missing after installation</summary><p>For USER plugins, check experimental mode in S-4 Tools, the complete plugin folder directly under PLUGINS, and restart. For Link, use the adapted Launcher from this package. If version 1.4.2.92 was already installed, check the FORCE step. Read launcher-preflight.log and launcher-install.log on the installer stick if installation stopped.</p></details>
-    <details><summary>How do I update or remove it?</summary><p>For updates, save first and follow the same copy and installation steps. Retain a working package until the update passes your device check. To remove the Link app, select it in the Launcher and press MOD + HEXAGON. Remove the Bridge from PLUGINS separately only when no project needs it.</p><p>To remove the entire Launcher, choose Options → Restore factory boot. If the menu is inaccessible, use Removal/REMOVE.zip on a separate empty FAT32 stick following the Launcher removal instructions. Never mix installer and removal files on one stick.</p></details>
-  </section>
-
-  <section class="download-section" id="download" aria-labelledby="download-title"><div><p class="eyebrow">LINK 0.2.23</p><h2 id="download-title">Ready to connect?</h2><p>One package for the Launcher and LINK AUDIO BRIDGE.</p></div><div class="download-actions"><a class="button primary" href="downloads/LINK-AUDIO-BRIDGE-0.2.23-Installation-EN.zip" download>Download installation ZIP ↘</a><a class="text-link" href="SHA256SUMS">SHA-256 checksums ↗</a></div></section>
-  <section class="credits" id="credits" aria-labelledby="credits-title"><h2 id="credits-title">Credits</h2><p>Developed by <strong>Volker Junginger / ESC_CODE</strong>. Built on <a href="https://github.com/oneslywriter/s4tools">s4tools by oneslywriter</a>, <a href="https://github.com/desolationjones/s4launcher">S4 Launcher by desolationjones</a>, <a href="https://github.com/Ableton/link/tree/Link-4.1.1">Ableton Link 4.1.1</a> and <a href="https://puredata.info/">Pure Data</a>. The stable Link SDK is retained.</p><p>An independent community extension, not a product made or supported by Torso Electronics or Ableton. Licences and corresponding sources are included in the download, including <code>Sources/Link-0.2.23-Sources-EN.tar.gz</code>. UI images are renders of the compiled Launcher interface with example values, not hardware photographs.</p><p><a href="https://github.com/VolkerJunginger/S-4">Website repository</a> · <a href="https://github.com/VolkerJunginger/S-4/issues">Report an issue</a> · <a href="https://volkerjunginger.github.io/OP-1/">ESC_CODE OP-1 devices</a></p></section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#top"><img src="assets/esc-code.png" alt="ESC_CODE" width="42" height="24"></a><a class="text-link" href="#credits">Credits</a><a class="text-link" href="#top">Back to top ↑</a></footer>
+<footer class="footer wrap"><a href="https://github.com/VolkerJunginger/S-4">GitHub</a><a href="https://volkerjunginger.github.io/OP-1/">OP-1 devices</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
