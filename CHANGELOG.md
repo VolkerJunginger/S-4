@@ -2,6 +2,8 @@
 
 ## 0.2.25 — 2026-12-15
 
+- Expand the English USB-stick update procedure in the repository README and the ZIP guide, including FORCE, full Bridge replacement, restart and troubleshooting. Runtime files and manual are unchanged.
+
 - Restore Launcher page 3 Receive Audio: Bridge or Track 1–4. Selecting a track reveals Source and Latency; Bridge retains per-instance selection.
 - Add Send Off/On on Bridge knob 6 for stereo input passthrough with a short level ramp. Native TRACK SEND 1–4 set destination and level.
 - Keep Active on knob 1, Source on 5, Buffer on 8, triangle SELECT and default latency 100 ms.
