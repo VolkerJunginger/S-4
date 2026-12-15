@@ -8,7 +8,7 @@ or individual tracks to Live.
 
 ## Installation download
 
-[Installation ZIP](downloads/LINK-AUDIO-BRIDGE-0.2.23-Install-EN.zip) ·
+[Installation ZIP](downloads/LINK-AUDIO-BRIDGE-0.2.25-Install-EN.zip) ·
 [English PDF manual](manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf)
 
 The ZIP contains the adapted S4 Launcher and its dependencies, the Bridge
@@ -18,20 +18,21 @@ licences and the installer's integrity checks remain included.
 No development checkout is needed. Sources, build reports, the removal archive
 and duplicate instructions are excluded.
 
-Version: **0.2.23**, installation-only edition 2, **S-4 OS 2.2.0**.
-Executable files, runtime scripts and the supplied PDF are unchanged from
-the previous English distribution. Version 0.2.22 including Move USB was
-confirmed on the user's setup; 0.2.23 passed software/ARM checks, with
-physical device regression still pending.
+Version: **Link 0.2.25 / Bridge 1.2**, **S-4 OS 2.2.0**.
+
+- Launcher page 3: Receive Audio selects Bridge or Track 1–4. A track shows Source and Latency.
+- Bridge knob 6: Send Off/On passes its stereo input; native TRACK SEND 1–4 choose destination and level.
+- Default receive latency remains 100 ms. Native sends carry the entire track output, including received audio and later effects.
+- The supplied English manual is included byte-for-byte, with the new controls and Launcher image.
 
 ZIP SHA-256:
 
 ```
-9229525b54a7894ed49a7c7e9448b9f836d4a00df018b583f38832ec1192e5a0
+edc2c9490caefe0dcaf378f6017239cb733526f8f61d78cab5c449748ba1c84d
 ```
 
-[Corresponding sources and dependency licences](sources/Link-0.2.23-Sources-EN.tar.gz)
-are a separate download. [SHA256SUMS](SHA256SUMS) covers all published files.
+[Corresponding sources and dependency licences](sources/Link-0.2.25-Sources-EN.tar.gz)
+are a separate download. Checksums are retained in the repository’s SHA256SUMS file.
 
 ## Credits
 
