@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.26 — 2026-12-17
+
+- Independent LINK Tempo Sync and LINK Audio switches. Page 2 contains sync options; Audio Off hides the audio settings.
+- Receive Track 1–4 select sources independently. Missing selections stay saved. Bridge is the default.
+- All receivers share one Launcher latency, default 100 ms. Bridge 1.3 takes priority on its own track, including Source Off.
+- The terminal updater backs up and replaces the complete native Bridge. Fully restart after updating.
+- The 13-page English manual documents the new controls and full USB-stick and terminal update procedures.
+
+- Verified the ARM package, four simultaneous stereo sources, Bridge override and recovery, and Launcher rendering. Physical S-4 regression testing is pending.
+
 ## 0.2.25 — 2026-12-15
 
 - Expand the English USB-stick update procedure in the repository README and the ZIP guide, including FORCE, full Bridge replacement, restart and troubleshooting. Runtime files and manual are unchanged.

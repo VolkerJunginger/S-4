@@ -8,7 +8,7 @@ or individual tracks to Live.
 
 ## Installation download
 
-[Installation ZIP](downloads/LINK-AUDIO-BRIDGE-0.2.25-Install-EN.zip) ·
+[Installation ZIP](downloads/LINK-AUDIO-BRIDGE-0.2.26-Install-EN.zip) ·
 [English PDF manual](manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf)
 
 The ZIP contains the adapted S4 Launcher and its dependencies, the Bridge
@@ -18,26 +18,27 @@ licences and the installer's integrity checks remain included.
 No development checkout is needed. Sources, build reports, the removal archive
 and duplicate instructions are excluded.
 
-Version: **Link 0.2.25 / Bridge 1.2**, **S-4 OS 2.2.0**.
+Version: **Link 0.2.26 / Bridge 1.3**, **S-4 OS 2.2.0**. ARM, isolated Link Audio and host UI checks passed. Physical S-4 regression testing is pending.
 
-- Launcher page 3: Receive Audio selects Bridge or Track 1–4. A track shows Source and Latency.
-- Bridge knob 6: Send Off/On passes its stereo input; native TRACK SEND 1–4 choose destination and level.
-- Default receive latency remains 100 ms. Native sends carry the entire track output, including received audio and later effects.
-- The supplied English manual is included byte-for-byte, with the new controls and Launcher image.
+- Independent LINK Tempo Sync and LINK Audio switches. Page 2 contains sync options; Audio Off hides the audio settings.
+- Receive Track 1–4 select sources independently. Missing selections stay saved. Bridge is the default.
+- All receivers share one Launcher latency, default 100 ms. Bridge 1.3 takes priority on its own track, including Source Off.
+- The terminal updater backs up and replaces the complete native Bridge. Fully restart after updating.
+- The 13-page English manual documents the new controls and full USB-stick and terminal update procedures.
 
 ZIP SHA-256:
 
 ```
-8b6f5fc4dd1cfeed7de1b6e933f66d584a4c97fc8152c11330d22c59d65abb4d
+6f24672d55a9bbaca180a24e5b92c5a68c615aeefa36b560cc287808c8e36be6
 ```
 
-[Corresponding sources and dependency licences](sources/Link-0.2.25-Sources-EN.tar.gz)
+[Corresponding sources and dependency licences](sources/Link-0.2.26-Sources-EN.tar.gz)
 are a separate download. Checksums are retained in the repository’s SHA256SUMS file.
 
 ## Update an existing installation with a USB stick
 
 This procedure updates both the adapted Launcher/Link service and the Bridge
-plugin to Link 0.2.25 / Bridge 1.2. Link audio stops during the update. A computer,
+plugin to Link 0.2.26 / Bridge 1.3. Link audio stops during the update. A computer,
 a USB data cable and a separate FAT32 USB stick with a suitable adapter are needed.
 USER plugins must already be enabled. For a first installation, follow the
 [installation guide](https://volkerjunginger.github.io/S-4/#install).
@@ -93,13 +94,12 @@ USER plugins must already be enabled. For a first installation, follow the
 
 ### 5. Restore the connection and check the update
 
-1. In the Launcher, open Link and check **Link**, **Audio sharing**, your network
+1. In the Launcher, open Link and check **LINK Tempo Sync**, **LINK Audio**, your network
    selection and your sync options. For OP-1 or Move, restore **USB port = Host**
    and perform any requested restart. Use Move's USB-C port. For USB and Live
    together, choose **Link network = USB + Wi-Fi**.
-2. On Link page 3, check **Receive Audio = Bridge / Track 1–4**. Selecting a track
-   must reveal **Source** and **Latency**. Start with **100 ms** latency when
-   checking reception.
+2. On Link page 3, check each **Receive Track 1–4** selector.
+   Start with the global **Latency** at **100 ms** when checking reception.
 3. Load **MATERIAL → USER → LINK AUDIO BRIDGE**. Select the desired Source and
    press triangle **SELECT**; check Active and listen for audio. Check the Send
    control on knob 6. Send passes the Bridge's stereo input; destination and level
