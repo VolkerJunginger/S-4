@@ -123,6 +123,26 @@ USER plugins must already be enabled. For a first installation, follow the
   replaced at the correct PLUGINS path and fully restart the S-4. Do not change
   plugin files while the Bridge is loaded.
 
+## Licences
+
+The ESC_CODE software for LINK AUDIO BRIDGE, including the Link service and
+the Bridge plugin, is licensed under the GNU General Public License, version 2
+or any later version (`GPL-2.0-or-later`). See [LICENSE](LICENSE) for the full
+GPL version 2 text.
+
+- The upstream [S4 Launcher](https://github.com/desolationjones/s4launcher),
+  including its original MIDI Routing code, retains its MIT licence and
+  copyright notice (© 2026 desolationjones).
+- Upstream [s4tools](https://github.com/oneslywriter/s4tools) retains its MIT
+  licence and copyright notice (© 2026 s4tools).
+- [Ableton Link 4.1.1](https://github.com/Ableton/link/blob/Link-4.1.1/LICENSE.md)
+  is used under its GPL version 2 or later terms.
+
+Third-party notices are included with the installation package and the
+[corresponding source archive](sources/Link-0.2.26-Sources-EN.tar.gz).
+The GPL notice above applies to software. The manual, website content and
+ESC_CODE logo are outside its scope.
+
 ## Credits
 
 Volker Junginger / ESC_CODE. Built on
