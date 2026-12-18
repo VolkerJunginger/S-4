@@ -32,8 +32,9 @@ ZIP SHA-256:
 6f24672d55a9bbaca180a24e5b92c5a68c615aeefa36b560cc287808c8e36be6
 ```
 
-[Corresponding sources and dependency licences](sources/Link-0.2.26-Sources-EN.tar.gz)
-are a separate download. Checksums are retained in the repository’s SHA256SUMS file.
+[Browse source code](sources/README.md) · [Launcher integration patch](sources/launcher-patches/s4launcher-integration.patch) ·
+[Complete corresponding sources and dependency licences](sources/Link-0.2.26-Sources-EN.tar.gz).
+Checksums are retained in the repository’s SHA256SUMS file.
 
 ## Update an existing installation with a USB stick
 

@@ -1,0 +1,16 @@
+#!/bin/sh
+APP=/opt/launcher/apps/link
+PIDFILE=/var/run/s4-link-supervisor.pid
+case "$1" in
+  start)
+    /opt/launcher/bin/launcher-safemode 2>/dev/null && exit 0
+    [ -x "$APP/link-supervisor" ] || exit 1
+    APP_DATA=/opt/launcher/data/link APP_DIR="$APP" start-stop-daemon -S -b -m -p "$PIDFILE" -x "$APP/link-supervisor"
+    ;;
+  stop)
+    start-stop-daemon -K -q --retry TERM/5/KILL/1 -p "$PIDFILE" 2>/dev/null
+    rm -f "$PIDFILE"
+    ;;
+  restart|reload) sh "$0" stop; sh "$0" start ;;
+  *) echo "Usage: $0 start|stop|restart|reload"; exit 2 ;;
+esac

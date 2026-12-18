@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "platform": "linux/arm64",
+  "runner": "ubuntu-24.04-arm",
+  "base_image": "debian@sha256:5f7804931eafcc35b5b18ed000c1858c88a5773ff78e1316e6bb6d10d0615fa0",
+  "base_source": "docker-library/repo-info/repos/debian/remote/trixie-20261123.md",
+  "base_source_git_blob": "3aabafb079920c782f1dcf379c4a16ccd065bca9",
+  "apt_snapshot": "20261124T000000Z",
+  "distribution": "trixie",
+  "glibc": "2.41",
+  "gcc_major": "14",
+  "firmware_reference": "v2.2.0",
+  "launcher_bundle_version": "1.4.2.92",
+  "link_version": "0.2.13-dev.1",
+  "private_runtime_packages": [
+    "avahi-autoipd",
+    "libdaemon0"
+  ],
+  "private_runtime_source_packages": [
+    "avahi",
+    "libdaemon"
+  ],
+  "runtime_provenance": "Same signed Debian snapshot; exact installed versions and runtime ELF hashes recorded in build manifest; corresponding source archives included in SOURCE.tar.gz"
+}

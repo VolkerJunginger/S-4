@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+import os
+from pathlib import Path
+import sys
+from link_usb_host import address_event
+if os.geteuid()!=0 or len(sys.argv)!=4:raise SystemExit('Expected root IPv4LL event')
+address_event(*sys.argv[1:],Path(os.environ['S4_LINK_USB_STATE']),os.environ['S4_LINK_USB_TOKEN'])

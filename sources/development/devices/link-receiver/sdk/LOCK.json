@@ -1,0 +1,75 @@
+{
+  "repository": "https://github.com/free-audio/clap",
+  "tag": "1.2.11",
+  "commit": "e0657772aac32bb40ab383d9bc2e342ee77aab6a",
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob": "428a3e5b22018cb0bf2342609936c4c36b12085e"
+    },
+    {
+      "path": "include/clap/audio-buffer.h",
+      "git_blob": "cd18f3a158aafc8cb2aedfe0339bc387a663755d"
+    },
+    {
+      "path": "include/clap/entry.h",
+      "git_blob": "3ff1ad59b8b9c6d5de1ead0d509b3217438bbe17"
+    },
+    {
+      "path": "include/clap/events.h",
+      "git_blob": "a39df02cb868ffc59b843182bfaa0a3c1b941f15"
+    },
+    {
+      "path": "include/clap/ext/audio-ports.h",
+      "git_blob": "398804936b1177824765d82bae2e311685dfcb7b"
+    },
+    {
+      "path": "include/clap/ext/params.h",
+      "git_blob": "08800bb892833b487570f3b19ac694e24066e986"
+    },
+    {
+      "path": "include/clap/factory/plugin-factory.h",
+      "git_blob": "5b157737ea2714a4040b08e8135420bf913d5bcf"
+    },
+    {
+      "path": "include/clap/fixedpoint.h",
+      "git_blob": "fb042d3a6f62de5a2332fbe98a8ed7492f44ff5d"
+    },
+    {
+      "path": "include/clap/host.h",
+      "git_blob": "9f7d2383e294c2abdee2ab306e896ee2787c4619"
+    },
+    {
+      "path": "include/clap/id.h",
+      "git_blob": "3b2b6e67247961476ca009f4ee25ae1c35fbdd9a"
+    },
+    {
+      "path": "include/clap/plugin-features.h",
+      "git_blob": "e5dc18c5e3e6e6abca11f23024759cd92a3b6d91"
+    },
+    {
+      "path": "include/clap/plugin.h",
+      "git_blob": "9143b8f79db51e1eed83d6b3283bd6a80715a571"
+    },
+    {
+      "path": "include/clap/private/macros.h",
+      "git_blob": "ba1d6656884f801c98934129bc02a217036bbca7"
+    },
+    {
+      "path": "include/clap/private/std.h",
+      "git_blob": "1c2ffdd2d0df0868dd0be85454ce12906a910209"
+    },
+    {
+      "path": "include/clap/process.h",
+      "git_blob": "c9dbf923bda6e1220e210184639968affea76b33"
+    },
+    {
+      "path": "include/clap/string-sizes.h",
+      "git_blob": "4334c6def60223a102ba9c3256123eb0b36ec668"
+    },
+    {
+      "path": "include/clap/version.h",
+      "git_blob": "4233518f4e7b3a58c8d226e952cad5f5abb28f5d"
+    }
+  ]
+}

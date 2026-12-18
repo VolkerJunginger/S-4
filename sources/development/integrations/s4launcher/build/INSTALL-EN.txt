@@ -1,0 +1,59 @@
+# LINK AUDIO BRIDGE — English installation package
+
+Link0.2.26 · English distribution revision1 · S-4 OS2.2.0
+
+Open README.html for the complete English installation guide.
+The supplied manual is in Manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf.
+Website: https://volkerjunginger.github.io/S-4/
+
+## Contents
+
+- S4-Drive/PLUGINS: copy the entire Bridge folder to PLUGINS on the S-4 data drive.
+- USB-Installer: copy its contents to a separate FAT32 installer stick.
+- Optional/FORCE: required inside the stick's launcher folder when version1.4.2.92 is already installed. Do not force over a newer Launcher.
+- Removal/REMOVE.zip: recovery/removal files for a different empty FAT32 stick.
+- Manuals: the supplied English PDF, unchanged.
+- Sources: corresponding sources and dependency licences, with English public documentation.
+- Verification: original binary-build evidence and this distribution's validation report.
+- DELIVERY.json and SHA256SUMS: integrity/provenance for this English edition.
+
+## Install
+
+Save and back up your projects and samples first. Enable USER plugins through
+S-4 Tools in Chrome or Edge, then copy the Bridge folder to the S-4 drive.
+Install the bundled adapted Launcher using the separate USB stick. Enable Link,
+Audio sharing and the desired sync options; restart after initial activation.
+For a USB instrument choose USB port = Host and perform any requested restart.
+Keep S-4 MIDI Clock In, Clock Out and Start/Stop enabled for shared transport.
+Load MATERIAL → USER → LINK AUDIO BRIDGE. Choose Source and press triangle SELECT.
+Active reports the subscribed source. Latency starts at100ms.
+
+## PDF folder-name reference
+
+The user-supplied PDF predates the English folder names. Its instructions map as follows:
+
+| PDF reference | This package |
+|---|---|
+| S4-Laufwerk | S4-Drive |
+| USB-Stick | USB-Installer |
+| Entfernen | Removal |
+| LIESMICH.html | README.html |
+| Nachweise/Original-ARM-Paket.zip | Sources/ for corresponding sources; Verification/ for original build evidence |
+
+No old-language folder aliases are included. The PDF itself has not been edited.
+
+## Validation and sources
+
+This is a documentation/localisation repack, not a new DSP or firmware build.
+Native ARM binaries and runtime scripts are unchanged from the verified0.2.26
+package. English README references and the installer's checksums are refreshed.
+Original manifests in Verification identify the original build, not this new ZIP;
+DELIVERY.json and SHA256SUMS identify this edition. The source copy retains all
+build/runtime code and dependency sources. Historical helper messages are English;
+internal development notes and historical validation prose are omitted.
+See Sources/Link-0.2.26-Sources-EN.tar.gz and its BUILD-SOURCE.txt.
+
+The user confirmed0.2.22 including Move USB. The0.2.26 audit passed host/ARM
+and isolated network checks; physical device regression remains pending.
+Independent community extension; not made or supported by Torso Electronics
+or Ableton. Original licences and attribution are retained unchanged.

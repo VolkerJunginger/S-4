@@ -1,0 +1,7 @@
+{
+  "name": "LINK Receiver",
+  "creator": "ESC_CODE",
+  "description": "Stereo Link Audio receiver. Select source and latency in Launcher Link, Receive to plugin. No device controls in this prototype.",
+  "main_plugin_file": "ESC_LINK_RECEIVER_010.clap",
+  "version": "0.1.0-dev.1"
+}

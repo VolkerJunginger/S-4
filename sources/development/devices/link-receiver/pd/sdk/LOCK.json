@@ -1,0 +1,19 @@
+{
+  "repository": "pure-data/pure-data",
+  "tag": "0.56-0",
+  "commit": "0e0ce5bf4b24367aae64680e1f1733e0970f30cd",
+  "device_libpd_sha256": "980ec5e13ea2624aa23e9f9aa491caeb9f527eb7981858dc9aa5292eac1edf4a",
+  "float_size_bytes": 4,
+  "files": [
+    {
+      "path": "m_pd.h",
+      "git_blob": "40c180d2f1e8fcc926b98461d76df9078928b1c8",
+      "sha256": "5078e20cc954170d2b06fb92678a4b1aba996c003e265c6785173ef7732dc811"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "a56a51eb52d9cccdb7ab74e8f7ce6c037cdad42c",
+      "sha256": "a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489"
+    }
+  ]
+}

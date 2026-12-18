@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-2.0-or-later
+import os
+from pathlib import Path
+import sys
+from link_usb_host import dhcp_event
+if os.geteuid()!=0 or len(sys.argv)!=2:raise SystemExit('Expected root Move DHCP event')
+dhcp_event(sys.argv[1],os.environ,Path(os.environ['S4_LINK_USB_STATE']),os.environ['S4_LINK_USB_TOKEN'])

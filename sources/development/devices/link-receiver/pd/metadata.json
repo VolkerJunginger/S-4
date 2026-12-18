@@ -1,0 +1,7 @@
+{
+  "name": "LINK AUDIO BRIDGE",
+  "creator": "ESC_CODE",
+  "description": "Stereo Link Audio receiver with opt-in input passthrough for native S-4 TRACK sends. Active1, Source5, Send6, Buffer8. Triangle SELECT; no square action. Global Launcher latency; Bridge takes priority on its host track.",
+  "main_plugin_file": "LINK AUDIO BRIDGE.pd",
+  "version": "1.3.0-dev.1"
+}

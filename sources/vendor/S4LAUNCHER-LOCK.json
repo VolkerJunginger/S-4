@@ -1,0 +1,418 @@
+{
+  "format": 1,
+  "repository": "desolationjones/s4launcher",
+  "commit": "dab05b09a9772257aebaad81925962162f747a6b",
+  "scope": "unchanged complete text/build/installer sources; documentation screenshots and gitignore excluded",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "git_blob": "d8db0204e29c9683662e7a33b2cef63aa44cf837",
+      "size": 3651
+    },
+    {
+      "path": "DEVELOPING_APPS.md",
+      "git_blob": "d109b56a925ccd5425ee184d087c3d4d45fd18f6",
+      "size": 15045
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "73ab661179abb3f5bc62f1a1c401145c56868965",
+      "size": 1072
+    },
+    {
+      "path": "NOTES.md",
+      "git_blob": "8638e8ee96db490482ef17f5c0cbc1a9f654f363",
+      "size": 31134
+    },
+    {
+      "path": "README.md",
+      "git_blob": "306997c075e4652409615fd42bc28cb6d4f9ff18",
+      "size": 22281
+    },
+    {
+      "path": "ROADMAP.md",
+      "git_blob": "98929ffb134cf5d52cb1c7bda731138b9239e86e",
+      "size": 13912
+    },
+    {
+      "path": "VERSION",
+      "git_blob": "9df886c42a1e2082f1471383d986fea4d531f8ac",
+      "size": 6
+    },
+    {
+      "path": "apps/audio-routing/app.sh",
+      "git_blob": "18c9b9978e3b4bf104d73074096abd4884be68cd",
+      "size": 835
+    },
+    {
+      "path": "apps/audio-routing/audio-routing-ctl",
+      "git_blob": "d44fb0026924cd43d4fc9bf1aa38914716aebb04",
+      "size": 3992
+    },
+    {
+      "path": "apps/audio-routing/init.d/S29zaudio-routing",
+      "git_blob": "3adb40f93da7bafc4e69cdabff2a3704c0c8f97e",
+      "size": 982
+    },
+    {
+      "path": "apps/audio-routing/src/Bridge.cpp",
+      "git_blob": "02dd746dea97e0b00dcde9d4ffeb92d1329cc008",
+      "size": 9204
+    },
+    {
+      "path": "apps/audio-routing/src/Bridge.h",
+      "git_blob": "c215ffd724f8799de4cd0c5d4803ed48aa70c354",
+      "size": 1551
+    },
+    {
+      "path": "apps/audio-routing/src/Routing.cpp",
+      "git_blob": "e54ed6d012d9e33f5f525956a3b46db127fcaee8",
+      "size": 4473
+    },
+    {
+      "path": "apps/audio-routing/src/Routing.h",
+      "git_blob": "833d4214f817ab667ff481dd6a098144e8c631c0",
+      "size": 1906
+    },
+    {
+      "path": "apps/audio-routing/src/main.cpp",
+      "git_blob": "4f6b68f236f3cd4f2b3a0b2551ab85fc0542196c",
+      "size": 22623
+    },
+    {
+      "path": "apps/audio-routing/src/service.cpp",
+      "git_blob": "333e2c22626771d6abd096fff3e2f964e95f0bfb",
+      "size": 10317
+    },
+    {
+      "path": "apps/audio-routing/usbmode.sh",
+      "git_blob": "41514bf98dcf377862fd75c2bb9726469a4c76c0",
+      "size": 8375
+    },
+    {
+      "path": "apps/factory/app.sh",
+      "git_blob": "52a85466a13c608e49811e80138ca8254b14d682",
+      "size": 1044
+    },
+    {
+      "path": "apps/hotkeys/app.sh",
+      "git_blob": "1a27db9a50e136936b9455f8b9440fc92404cafc",
+      "size": 1156
+    },
+    {
+      "path": "apps/hotkeys/init.d/S31hotkeys",
+      "git_blob": "3c78fbcaa030ac6deca7d0aace49d102bfe39191",
+      "size": 723
+    },
+    {
+      "path": "apps/hotkeys/src/Hotkeys.cpp",
+      "git_blob": "ef2403fea1496d6b084f4b67096c56864355fb28",
+      "size": 3962
+    },
+    {
+      "path": "apps/hotkeys/src/Hotkeys.h",
+      "git_blob": "1f655202a60a504020fe237c19243203307eb0e9",
+      "size": 1214
+    },
+    {
+      "path": "apps/hotkeys/src/hotkeysd.cpp",
+      "git_blob": "a7c079a9c370a91824aee2a2e5bfbc05e6085fd0",
+      "size": 6473
+    },
+    {
+      "path": "apps/hotkeys/src/main.cpp",
+      "git_blob": "0e0dc37f33c466b8658e5b42faa63f7dd88d39cd",
+      "size": 12028
+    },
+    {
+      "path": "apps/midi-routing/app.sh",
+      "git_blob": "dda4a0a74e8985cf8c001398527ee92e5465eecd",
+      "size": 1511
+    },
+    {
+      "path": "apps/midi-routing/btmode.sh",
+      "git_blob": "088f5b4a99b916b50e67b93eca6ed925f1485c7e",
+      "size": 3209
+    },
+    {
+      "path": "apps/midi-routing/init.d/S32midi-routing",
+      "git_blob": "3cecd945eaa5229c49e455a34f2eb06d04a2eb53",
+      "size": 785
+    },
+    {
+      "path": "apps/midi-routing/midi-routing-ctl",
+      "git_blob": "f9bef3fe491658bf5442d80cfa13d8aaa6cfc33f",
+      "size": 2467
+    },
+    {
+      "path": "apps/midi-routing/src/Splice.cpp",
+      "git_blob": "0026ac33549afc6bcb90068c393128970ecba463",
+      "size": 22324
+    },
+    {
+      "path": "apps/midi-routing/src/ble-midid.cpp",
+      "git_blob": "416562556c1a0efb0d851151aa414b5ccb64e0df",
+      "size": 26777
+    },
+    {
+      "path": "apps/midi-routing/src/main.cpp",
+      "git_blob": "b010c0d4f3c48f0c174119dcee71479fe58ffbe1",
+      "size": 10382
+    },
+    {
+      "path": "apps/sample-server/app.sh",
+      "git_blob": "129a7ac217bf1adb9f695a749ce7038a15f28216",
+      "size": 1127
+    },
+    {
+      "path": "apps/sample-server/build.sh",
+      "git_blob": "8773d1698dd6c2188979c6d3425d0043b1160506",
+      "size": 1023
+    },
+    {
+      "path": "apps/sample-server/init.d/S41sample-server",
+      "git_blob": "bc5c6b5a524ae73dd5046bf01264933306f9d955",
+      "size": 732
+    },
+    {
+      "path": "apps/sample-server/sample-server-ctl",
+      "git_blob": "94bd14957aeba518078bf863c0e1afacf34502c5",
+      "size": 6776
+    },
+    {
+      "path": "apps/sample-server/src/main.cpp",
+      "git_blob": "0ecf2221d0da9d542f77dd6eef9481c61566bcb2",
+      "size": 12990
+    },
+    {
+      "path": "apps/terminal/app.sh",
+      "git_blob": "328271bf059ce9fdc71159aa18d7617fc67f9444",
+      "size": 261
+    },
+    {
+      "path": "apps/terminal/src/Vt.cpp",
+      "git_blob": "230400c2b39298d0edf7fb6009fa1904d398db40",
+      "size": 11040
+    },
+    {
+      "path": "apps/terminal/src/Vt.h",
+      "git_blob": "0f7fc5084238ece4a4e3ef19f657792038ed7a8d",
+      "size": 2217
+    },
+    {
+      "path": "apps/terminal/src/main.cpp",
+      "git_blob": "74ef4330fb82aa31c502cf2e13ca3c60f65f4f1b",
+      "size": 8580
+    },
+    {
+      "path": "apps/wifi-setup/app.sh",
+      "git_blob": "33a8cebf9afdc3baa3231fedbf6aabaeb66c0343",
+      "size": 262
+    },
+    {
+      "path": "apps/wifi-setup/src/main.cpp",
+      "git_blob": "1bdf2c6555400cc5bacb43706b6a5bacb0e344b7",
+      "size": 18126
+    },
+    {
+      "path": "apps/wifi-setup/wifi.sh",
+      "git_blob": "70ff0505f4e67905da7c8a2957c00a15748b0fa9",
+      "size": 5569
+    },
+    {
+      "path": "docs/REMOVE-README.txt",
+      "git_blob": "d86771c18ab8de951b9d9d62510109ccb7945633",
+      "size": 1090
+    },
+    {
+      "path": "docs/USB-README.txt",
+      "git_blob": "4918df425b02548457e6fd5d5beb03aa5239c7f4",
+      "size": 2077
+    },
+    {
+      "path": "docs/app-format.md",
+      "git_blob": "733067f7e508eda18cb951f8cbed47246bbc85d0",
+      "size": 8967
+    },
+    {
+      "path": "docs/platform-notes.md",
+      "git_blob": "fe7e912367e4dc9e3276ba7cebd3ec84d47cf176",
+      "size": 3224
+    },
+    {
+      "path": "lib/Canvas.cpp",
+      "git_blob": "44e7933bb2dee2cc89b5936a065631f0cb04335a",
+      "size": 6295
+    },
+    {
+      "path": "lib/Canvas.h",
+      "git_blob": "0102e9adeec3618ab500cff8cba670e8cb39a30c",
+      "size": 2822
+    },
+    {
+      "path": "lib/Display.cpp",
+      "git_blob": "777fbcd296a8bba53a73896cb810f4fa88693234",
+      "size": 6614
+    },
+    {
+      "path": "lib/Display.h",
+      "git_blob": "5ed2275a5f9d3adc9ab8a065b2294b45cb155bf2",
+      "size": 1089
+    },
+    {
+      "path": "lib/Keyboard.cpp",
+      "git_blob": "68ac1b00eaf7a6b0a21f4a8bab6a46caa249c87f",
+      "size": 4818
+    },
+    {
+      "path": "lib/Keyboard.h",
+      "git_blob": "35f4ebf572ab9a3428d92fe5da5bdb0d66fdfa8b",
+      "size": 844
+    },
+    {
+      "path": "lib/Overlay.h",
+      "git_blob": "8d2af19575378636d2ceab845d9be475f613d7a2",
+      "size": 12227
+    },
+    {
+      "path": "lib/Panel.cpp",
+      "git_blob": "a08759e8692a2ec8de9d438f520db16030745e97",
+      "size": 9871
+    },
+    {
+      "path": "lib/Panel.h",
+      "git_blob": "271cd329680fcc398daa24a770334d1b63fb8dfc",
+      "size": 2735
+    },
+    {
+      "path": "lib/Ui.cpp",
+      "git_blob": "c4aaa174f96c55e4cc256159f06fe0e0c4dc9673",
+      "size": 8999
+    },
+    {
+      "path": "lib/Ui.h",
+      "git_blob": "a4ba80cd79c30bf0288c06e7e37776fe1c8b9575",
+      "size": 3254
+    },
+    {
+      "path": "scripts/S30s4",
+      "git_blob": "5c7d0222d488bb7d67668059038f9f288e64bf98",
+      "size": 2089
+    },
+    {
+      "path": "scripts/S30s4.stock",
+      "git_blob": "566126282293ac126ad05d6848ebcb17a60eab11",
+      "size": 1032
+    },
+    {
+      "path": "scripts/install.sh",
+      "git_blob": "d0acdcf5e4569bd3f25d81dfe674f1ffb16a9e60",
+      "size": 9601
+    },
+    {
+      "path": "scripts/launcher-ctl",
+      "git_blob": "8d40f81ad3e8bc76218fc750c6aebe092c65725e",
+      "size": 1622
+    },
+    {
+      "path": "scripts/launcher-msd",
+      "git_blob": "eda6e86ff3eb8d8f648fdbeff32b3b4cbff53569",
+      "size": 3603
+    },
+    {
+      "path": "scripts/launcher-pkg",
+      "git_blob": "3eeaba9f5e50f82f459c60386da22f75d0c42804",
+      "size": 10095
+    },
+    {
+      "path": "scripts/launcher-safemode",
+      "git_blob": "c302320142d739839b9b6b9bdbc7737608eedcba",
+      "size": 1140
+    },
+    {
+      "path": "scripts/remove/s4diagnostics",
+      "git_blob": "131231f1f1fc961f4dfd2e591b0be28fcab343a8",
+      "size": 4403
+    },
+    {
+      "path": "scripts/s4diagnostics",
+      "git_blob": "731d1d40c88d6a5331ea5611e146d1d9113ef4ae",
+      "size": 1301
+    },
+    {
+      "path": "scripts/uninstall.sh",
+      "git_blob": "4ab4cbec55380691483a27a61d62f004280e3e01",
+      "size": 1441
+    },
+    {
+      "path": "src/Hook.cpp",
+      "git_blob": "dc3c80bfae22421a91b960d372f93c06df67b8ea",
+      "size": 2965
+    },
+    {
+      "path": "src/Launcher.cpp",
+      "git_blob": "6c8bdb6656eebb51a06cd133abba64f0eaf0f681",
+      "size": 48831
+    },
+    {
+      "path": "src/Overlay.cpp",
+      "git_blob": "91631a5e3553fd550b11b2138664b44f34916a18",
+      "size": 19804
+    },
+    {
+      "path": "src/Packages.cpp",
+      "git_blob": "b0a1d61db6f16389b8864b9b2a57559f7c78a024",
+      "size": 12269
+    },
+    {
+      "path": "src/Packages.h",
+      "git_blob": "cd0616625294aaabafdce10e0725620ed8e571b6",
+      "size": 3184
+    },
+    {
+      "path": "toolchain/Dockerfile",
+      "git_blob": "cd5143786a987a506441f622f6d56188917c62ba",
+      "size": 609
+    },
+    {
+      "path": "toolchain/README.md",
+      "git_blob": "2df7bb5aca0cb1a98b811d9b2ddd7e997b2341ae",
+      "size": 1319
+    },
+    {
+      "path": "toolchain/check-compat",
+      "git_blob": "5c4c3ee9ecf20b734dc88589cd00c1f1cf982795",
+      "size": 1275
+    },
+    {
+      "path": "toolchain/dbuild",
+      "git_blob": "1e02a79b57f8618370d09535b17b9d5051f9fdce",
+      "size": 526
+    },
+    {
+      "path": "tools/drmgrab.cpp",
+      "git_blob": "a1e84a7c288f74faa34da7cb0543f6eb048056ba",
+      "size": 3547
+    },
+    {
+      "path": "tools/jackpeak.cpp",
+      "git_blob": "081379e68ac295f173080b02bdd3b9da01f5e795",
+      "size": 2136
+    },
+    {
+      "path": "tools/make-app.sh",
+      "git_blob": "e9c42e74d9c42f44a454e3bc2502dccb8e9ec5a1",
+      "size": 1579
+    },
+    {
+      "path": "tools/make-usb.sh",
+      "git_blob": "1fe4263f3eeb20ba9bc706f7cadadc786156f56a",
+      "size": 2428
+    },
+    {
+      "path": "tools/s4keys.cpp",
+      "git_blob": "a2b409214a09fae93db9c0ee92dfa3b4bb2615d0",
+      "size": 3895
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+from link_control import main
+import sys
+try:
+    main()
+except (OSError, ValueError) as error:
+    print(str(error), file=sys.stderr)
+    sys.exit(1)
