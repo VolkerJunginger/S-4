@@ -29,6 +29,10 @@ CHOICES = dict(control_version=['2'],tempo_source=['link','s4'],network_mode=['p
                offset=[str(i) for i in range(-100, 101)])
 
 
+class MidiHookUnavailable(ValueError):
+    pass
+
+
 def atomic(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(prefix=path.name + '.tmp.', dir=path.parent)
@@ -54,6 +58,7 @@ class Control:
         self.state = self.run / 's4-link.status'
         self.hook = self.root / 'hooks/libs4midi.so'
         self.marker = self.data / 'midi.enabled'
+        self.provider = self.root / 'hooks/midi-provider'
 
     def config(self):
         result = dict(DEFAULTS)
@@ -103,7 +108,54 @@ class Control:
         except (OSError, ValueError):
             return {}
 
+    def midi_preload_path(self):
+        manifest = self.root / 'apps/factory/app.sh'
+        if manifest.is_file() and '# midi-provider: hooks/midi-provider' in manifest.read_text().splitlines():
+            return self.provider
+        return self.hook
+
+    def owns_midi_hook(self, path):
+        return path.is_symlink() and path.resolve() == (self.app / 'libs4midi.so').resolve()
+
     def midi_hook(self, enabled):
+        if not (self.app / 'APP-ONLY').is_file():
+            self.bundled_midi_hook(enabled)
+            return
+        if not enabled:
+            if self.owns_midi_hook(self.provider):
+                self.provider.unlink()
+            self.bundled_midi_hook(False)
+            return
+
+        own = self.app / 'libs4midi.so'
+        if not own.is_file():
+            raise MidiHookUnavailable('The LINK package is missing its MIDI library')
+        path = self.midi_preload_path()
+        if not self.owns_midi_hook(path):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                path.symlink_to(own.resolve())
+            except FileExistsError as error:
+                if path == self.provider:
+                    message = 'Another app has registered the shared MIDI provider'
+                else:
+                    message = 'Turn off Bluetooth MIDI or use a Launcher with shared MIDI provider support'
+                raise MidiHookUnavailable(message) from error
+        atomic(self.marker, 'on\n')
+
+    def runtime_config(self):
+        cfg = self.config()
+        if cfg['enabled'] != 'on' or cfg['sync'] != 'on':
+            return cfg, ''
+        path = self.midi_preload_path() if (self.app / 'APP-ONLY').is_file() else self.hook
+        if not self.marker.is_file() or not self.owns_midi_hook(path):
+            try:
+                self.midi_hook(True)
+            except MidiHookUnavailable as error:
+                return dict(cfg, sync='off', enabled=cfg['audio']), str(error)
+        return cfg, ''
+
+    def bundled_midi_hook(self, enabled):
         own = self.app / 'libs4midi.so'
         shared = self.root / 'apps/midi-routing/libs4midi.so'
         previous=self.data/'midi.previous-shared'
@@ -320,9 +372,7 @@ def supervise():
                 try:
                     with (c.data/'control.lock').open('a') as config_lock:
                         fcntl.flock(config_lock,fcntl.LOCK_EX)
-                        cfg = c.config()
-                        if cfg['enabled']=='on' and cfg['sync']=='on' and (not c.marker.is_file() or not c.hook.is_symlink() or c.hook.resolve()!=(c.app/'libs4midi.so').resolve()):
-                            c.midi_hook(True)
+                        cfg, midi_message = c.runtime_config()
                     try:usb_interface=usb.tick(cfg['enabled']=='on' and cfg['usb_role']=='host')
                     except (OSError,ValueError,subprocess.SubprocessError) as error:
                         usb.close();usb.status='USB host: '+str(error);usb.publish();usb_interface=''
@@ -337,9 +387,9 @@ def supervise():
                         child = None
                         c.engine.unlink(missing_ok=True)
                     if cfg['enabled'] == 'off':
-                        status('off')
+                        status('sync blocked' if midi_message else 'off', midi_message)
                     elif child and child.poll() is None:
-                        status('running')
+                        status('audio only' if midi_message else 'running', midi_message)
                     elif time.monotonic() >= retry_at:
                         if log_path.exists() and log_path.stat().st_size > 256000:
                             log_path.replace(c.run / 's4-link.log.previous')

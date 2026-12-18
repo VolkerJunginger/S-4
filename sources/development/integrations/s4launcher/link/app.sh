@@ -2,12 +2,12 @@
 # === LAUNCHER APP ===
 # id: link
 # name: Link
-# version: 0.2.25
+# version: 0.2.27-dev.1
 # author: ESC_CODE
 # description: Share tempo and audio with Link peers over Wi-Fi or USB networking.
 # exec: ./link-ui
 # mode: foreground
-# requires: launcher>=1.4.2.92
+# requires: launcher>=1.4.2, audio-routing
 # services: S33link
 # install: python3 ./link-ctl install
 # uninstall: python3 ./link-ctl uninstall

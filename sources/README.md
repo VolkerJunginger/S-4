@@ -1,5 +1,10 @@
 # LINK AUDIO BRIDGE source
 
+This branch also contains the [standalone app preview](STANDALONE.md) and its
+[test ZIP](../downloads/LINK-0.2.27-dev.1-App-Only.zip). The LINK app control
+scripts on this branch include the preview changes. The corresponding source
+archive below is for the original 0.2.26 release.
+
 These directories contain the reviewable source for **Link 0.2.26 / Bridge 1.3**.
 The app and Bridge files come from the corresponding source archive published
 with that release. The ARM build used source commit
