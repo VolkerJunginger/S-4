@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "repository": "https://github.com/tomerbe/sh-pdexterns",
+    "commit": "03d2fd93430c1982fc49b92d9883f43cbed7b3c6",
+    "files": {
+      "+bubbler~.c": "fcee38fe57af9b4f0a4950559b98d6b4af78b95855510e78f8f880511ffe2a54",
+      "+bubbler~-help.pd": "e58e0420a40523d079325d5bb95642bb57af37f21c4bf40e4b7c1f82aa9e5ee6",
+      "LICENSE.txt": "72e59818638edeb26f63f51c79b2cfdabbaa84206ad098846b5bab65aaa376a0"
+    },
+    "git_blobs": {
+      "+bubbler~.c": "a1f1fcd05238499fe4718bbbecfa2f4fa240c1fe",
+      "+bubbler~-help.pd": "99fba977dbf4ccbf328c31cba368f25fe3aaf362",
+      "LICENSE.txt": "47f8a13ca4b8ea41ffa376c7838b6a747e3ff149"
+    }
+  },
+  "op1": {
+    "registry": "docs/op1/QUELLENINDEX.json",
+    "id": "esc.bubbler",
+    "version": "1.6.6",
+    "source": "development/devices/delay-trio/Bubbler/plugin",
+    "files_inspected_sha256": {
+      "bubbler_dsp.c": "e01fbd4157883635f9a654f134112e3bca37709a136d7ea4a8fdd1f8f91f9b3a",
+      "bubbler_dsp.h": "5b38f4d3767a46290bdd05f356fb1308758989bbe512587546b60b3c4f563415",
+      "bubbler_params.c": "0926ef6151d5c977388562954bebad49530cea6437adaaeca9f87d1058e66c73",
+      "device.c": "a017495cc65055052a7c8c86450173fd080a75629df7c7239a1e837b50a14ec2",
+      "artwork.json": "c1e4cdb292edc242313c7d413a8d3f528a06e3c546af55efc1505b09b14f4d2c"
+    },
+    "method": "Read-only inspection. No OPUS APIs, fixed-point kernels, figures or bubble artwork copied."
+  },
+  "port": "Float stereo adaptation of original BSD algorithm, not a bit-exact port. OP-1 size/start variations inform control behavior.",
+  "pd_header_sha256": "5078e20cc954170d2b06fb92678a4b1aba996c003e265c6785173ef7732dc811",
+  "pd_sdk_license_sha256": "a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489"
+}

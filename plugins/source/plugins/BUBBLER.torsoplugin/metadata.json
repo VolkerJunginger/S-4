@@ -1,0 +1,7 @@
+{
+  "name": "BUBBLER",
+  "creator": "ESC_CODE / based on Tom Erbe's +bubbler~",
+  "version": "1.0.0",
+  "main_plugin_file": "BUBBLER.pd",
+  "description": "Stereo granular delay with actual scrolling waveform and stereo grain read trajectories."
+}

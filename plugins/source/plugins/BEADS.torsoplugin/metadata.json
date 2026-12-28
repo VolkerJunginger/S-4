@@ -1,0 +1,7 @@
+{
+  "name": "BEADS",
+  "creator": "ESC_CODE",
+  "version": "1.0.0",
+  "main_plugin_file": "BEADS.pd",
+  "description": "Stereo texture processor based on Beads by Emilie Gillet"
+}

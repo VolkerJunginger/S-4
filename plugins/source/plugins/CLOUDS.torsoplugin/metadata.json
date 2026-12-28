@@ -1,0 +1,7 @@
+{
+  "name": "CLOUDS",
+  "creator": "ESC_CODE",
+  "version": "1.0.0",
+  "main_plugin_file": "CLOUDS.pd",
+  "description": "Stereo texture processor based on Clouds by Emilie Gillet"
+}

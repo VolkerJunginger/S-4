@@ -1,0 +1,936 @@
+{
+  "format": 2,
+  "width": 512,
+  "height": 48,
+  "count": 227,
+  "font": "Torso-Display-Light",
+  "font_size": 32,
+  "font_sha256": "4ab6577369999d7f893e8629c9b48c62935ecd4f3b486228edfa9f51bc7ee1a0",
+  "asset_sha256": "3301b04b1ca0a51e4688d63d45005d6018d823397746f0b0dded5f1411f7085a",
+  "decoded_crc32": "34870a29",
+  "banks": [
+    {
+      "rom": "midiverb.bin",
+      "programs": [
+        {
+          "number": 1,
+          "name": ".2 Sec SMALL BRIGHT"
+        },
+        {
+          "number": 2,
+          "name": ".2 Sec SMALL WARM"
+        },
+        {
+          "number": 3,
+          "name": ".2 Sec MEDIUM BRIGHT"
+        },
+        {
+          "number": 4,
+          "name": ".3 Sec SMALL BRIGHT"
+        },
+        {
+          "number": 5,
+          "name": ".3 Sec SMALL WARM"
+        },
+        {
+          "number": 6,
+          "name": ".4 Sec MEDIUM BRIGHT"
+        },
+        {
+          "number": 7,
+          "name": ".4 Sec MEDIUM WARM"
+        },
+        {
+          "number": 8,
+          "name": ".6 Sec SMALL BRIGHT"
+        },
+        {
+          "number": 9,
+          "name": ".6 Sec MEDIUM WARM"
+        },
+        {
+          "number": 10,
+          "name": ".6 Sec MEDIUM DARK"
+        },
+        {
+          "number": 11,
+          "name": ".8 Sec SMALL BRIGHT"
+        },
+        {
+          "number": 12,
+          "name": ".8 Sec LARGE WARM"
+        },
+        {
+          "number": 13,
+          "name": "1.0 Sec SMALL WARM"
+        },
+        {
+          "number": 14,
+          "name": "1.0 Sec MEDIUM WARM"
+        },
+        {
+          "number": 15,
+          "name": "1.0 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 16,
+          "name": "1.2 Sec MEDIUM WARM"
+        },
+        {
+          "number": 17,
+          "name": "1.2 Sec SMALL WARM"
+        },
+        {
+          "number": 18,
+          "name": "1.2 Sec SMALL BRIGHT"
+        },
+        {
+          "number": 19,
+          "name": "1.4 Sec LARGE WARM"
+        },
+        {
+          "number": 20,
+          "name": "1.4 Sec LARGE DARK"
+        },
+        {
+          "number": 21,
+          "name": "1.4 Sec MEDIUM WARM"
+        },
+        {
+          "number": 22,
+          "name": "1.6 Sec SMALL DARK"
+        },
+        {
+          "number": 23,
+          "name": "1.6 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 24,
+          "name": "1.6 Sec MEDIUM BRIGHT"
+        },
+        {
+          "number": 25,
+          "name": "1.8 Sec LARGE DARK"
+        },
+        {
+          "number": 26,
+          "name": "1.8 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 27,
+          "name": "1.8 Sec MEDIUM WARM"
+        },
+        {
+          "number": 28,
+          "name": "2.0 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 29,
+          "name": "2.0 Sec MEDIUM WARM"
+        },
+        {
+          "number": 30,
+          "name": "2.0 Sec LARGE WARM"
+        },
+        {
+          "number": 31,
+          "name": "2.5 Sec MEDIUM WARM"
+        },
+        {
+          "number": 32,
+          "name": "2.5 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 33,
+          "name": "2.5 Sec MEDIUM DARK"
+        },
+        {
+          "number": 34,
+          "name": "2.8 Sec SMALL BRIGHT"
+        },
+        {
+          "number": 35,
+          "name": "2.8 Sec MEDIUM BRIGHT"
+        },
+        {
+          "number": 36,
+          "name": "3.0 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 37,
+          "name": "3.0 Sec LARGE WARM"
+        },
+        {
+          "number": 38,
+          "name": "3.0 Sec MEDIUM DARK"
+        },
+        {
+          "number": 39,
+          "name": "3.5 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 40,
+          "name": "3.5 Sec MEDIUM WARM"
+        },
+        {
+          "number": 41,
+          "name": "4.0 Sec LARGE DARK"
+        },
+        {
+          "number": 42,
+          "name": "4.0 Sec MEDIUM BRIGHT"
+        },
+        {
+          "number": 43,
+          "name": "5 Sec LARGE WARM"
+        },
+        {
+          "number": 44,
+          "name": "8 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 45,
+          "name": "8 Sec LARGE WARM"
+        },
+        {
+          "number": 46,
+          "name": "10 Sec LARGE BRIGHT"
+        },
+        {
+          "number": 47,
+          "name": "10 Sec LARGE WARM"
+        },
+        {
+          "number": 48,
+          "name": "16 Sec LARGE DARK"
+        },
+        {
+          "number": 49,
+          "name": "18 Sec EX. LARGE BRIGHT"
+        },
+        {
+          "number": 50,
+          "name": "20 Sec EX. LARGE DARK"
+        },
+        {
+          "number": 51,
+          "name": "Gated 100 MS"
+        },
+        {
+          "number": 52,
+          "name": "Gated 150 MS"
+        },
+        {
+          "number": 53,
+          "name": "Gated 200 MS"
+        },
+        {
+          "number": 54,
+          "name": "Gated 250 MS"
+        },
+        {
+          "number": 55,
+          "name": "Gated 300 MS"
+        },
+        {
+          "number": 56,
+          "name": "Gated 350 MS"
+        },
+        {
+          "number": 57,
+          "name": "Gated 400 MS"
+        },
+        {
+          "number": 58,
+          "name": "Gated 500 MS"
+        },
+        {
+          "number": 59,
+          "name": "Gated 600 MS"
+        },
+        {
+          "number": 60,
+          "name": "REVERSE - 300 MS"
+        },
+        {
+          "number": 61,
+          "name": "REVERSE - 400 MS"
+        },
+        {
+          "number": 62,
+          "name": "REVERSE - 500 MS"
+        },
+        {
+          "number": 63,
+          "name": "REVERSE - 600 MS"
+        }
+      ]
+    },
+    {
+      "rom": "midiverb2.bin",
+      "programs": [
+        {
+          "number": 0,
+          "name": "Defeat"
+        },
+        {
+          "number": 1,
+          "name": "Small Bright .1 Sec"
+        },
+        {
+          "number": 2,
+          "name": "Small Bright .2 Sec"
+        },
+        {
+          "number": 3,
+          "name": "Small Bright .3 Sec"
+        },
+        {
+          "number": 4,
+          "name": "Medium Warm 1.1 Sec"
+        },
+        {
+          "number": 5,
+          "name": "Medium Bright .6 Sec"
+        },
+        {
+          "number": 6,
+          "name": "Large Bright 1.2 Sec"
+        },
+        {
+          "number": 7,
+          "name": "Large Dark 1.0 Sec"
+        },
+        {
+          "number": 8,
+          "name": "Medium Dark .6 Sec"
+        },
+        {
+          "number": 9,
+          "name": "Medium Dark .5 Sec"
+        },
+        {
+          "number": 10,
+          "name": "Medium Bright .6 Sec"
+        },
+        {
+          "number": 11,
+          "name": "Medium Bright .8 Sec"
+        },
+        {
+          "number": 12,
+          "name": "Large Warm 1.0 Sec"
+        },
+        {
+          "number": 13,
+          "name": "Large Warm 1.1 Sec"
+        },
+        {
+          "number": 14,
+          "name": "Medium Dark 1.0 Sec"
+        },
+        {
+          "number": 15,
+          "name": "Medium Bright 1.1 Sec"
+        },
+        {
+          "number": 16,
+          "name": "Medium Bright 1.15 Sec"
+        },
+        {
+          "number": 17,
+          "name": "Large Bright 1.6 Sec"
+        },
+        {
+          "number": 18,
+          "name": "Large Dark 1.7 Sec"
+        },
+        {
+          "number": 19,
+          "name": "Medum Bright 1.65 Sec"
+        },
+        {
+          "number": 20,
+          "name": "Medium Bright 1.9 Sec"
+        },
+        {
+          "number": 21,
+          "name": "Large Warm 2.2 Sec"
+        },
+        {
+          "number": 22,
+          "name": "Large Warm 1.75 Sec"
+        },
+        {
+          "number": 23,
+          "name": "Large Bright 1.45 Sec"
+        },
+        {
+          "number": 24,
+          "name": "Large Dark 2.2 Sec"
+        },
+        {
+          "number": 25,
+          "name": "Large Warm 2.3 Sec"
+        },
+        {
+          "number": 26,
+          "name": "Large Bright 2.4 Sec"
+        },
+        {
+          "number": 27,
+          "name": "Large Bright 2.5 Sec"
+        },
+        {
+          "number": 28,
+          "name": "Xlarge Warm 5.0 Sec"
+        },
+        {
+          "number": 29,
+          "name": "Xlarge Warm 15.0 Sec"
+        },
+        {
+          "number": 30,
+          "name": "Slow Gate 100 Msec"
+        },
+        {
+          "number": 31,
+          "name": "Slow Gate 200 Msec"
+        },
+        {
+          "number": 32,
+          "name": "Slow Gate 250 Msec"
+        },
+        {
+          "number": 33,
+          "name": "Slow Gate 400 Msec"
+        },
+        {
+          "number": 34,
+          "name": "Slow Gate 450 Msec"
+        },
+        {
+          "number": 35,
+          "name": "Fast Gate 150 Msec"
+        },
+        {
+          "number": 36,
+          "name": "Fast Gate 75 Msec"
+        },
+        {
+          "number": 37,
+          "name": "Fast Gate 200 Msec"
+        },
+        {
+          "number": 38,
+          "name": "Fast Gate 100 Msec"
+        },
+        {
+          "number": 39,
+          "name": "Fast Gate 175 Msec"
+        },
+        {
+          "number": 40,
+          "name": "Reverse 400 Msec"
+        },
+        {
+          "number": 41,
+          "name": "Reverse 450 Msec"
+        },
+        {
+          "number": 42,
+          "name": "Reverse 250 Msec"
+        },
+        {
+          "number": 43,
+          "name": "Reverse 200 Msec"
+        },
+        {
+          "number": 44,
+          "name": "Reverse 150 Msec"
+        },
+        {
+          "number": 45,
+          "name": "Bloom 1 8 Sec"
+        },
+        {
+          "number": 46,
+          "name": "Reverse 500 Msec"
+        },
+        {
+          "number": 47,
+          "name": "Reverse Regen. 2 Sec"
+        },
+        {
+          "number": 48,
+          "name": "Reverse Regen. 8 Sec"
+        },
+        {
+          "number": 49,
+          "name": "Bloom 2 7 Sec"
+        },
+        {
+          "number": 50,
+          "name": "Triggered Flange"
+        },
+        {
+          "number": 51,
+          "name": "Flange Pan 1"
+        },
+        {
+          "number": 52,
+          "name": "Flange Pan 2"
+        },
+        {
+          "number": 53,
+          "name": "Triggered Flange 2"
+        },
+        {
+          "number": 54,
+          "name": "Flange Pan 3"
+        },
+        {
+          "number": 55,
+          "name": "Flange Pan 4"
+        },
+        {
+          "number": 56,
+          "name": "Flange Pan 5"
+        },
+        {
+          "number": 57,
+          "name": "Triggered Flange 3"
+        },
+        {
+          "number": 58,
+          "name": "Flange Pan 6"
+        },
+        {
+          "number": 59,
+          "name": "Flange Pan 7"
+        },
+        {
+          "number": 60,
+          "name": "Light Chorus 1"
+        },
+        {
+          "number": 61,
+          "name": "Light Chorus 2"
+        },
+        {
+          "number": 62,
+          "name": "Medium Chorus 1"
+        },
+        {
+          "number": 63,
+          "name": "Medium Chorus 2"
+        },
+        {
+          "number": 64,
+          "name": "Medium Chorus 3"
+        },
+        {
+          "number": 65,
+          "name": "Deep Chorus 1"
+        },
+        {
+          "number": 66,
+          "name": "Deep Chorus 2"
+        },
+        {
+          "number": 67,
+          "name": "Deep Chorus 3"
+        },
+        {
+          "number": 68,
+          "name": "Fast Chorus 1"
+        },
+        {
+          "number": 69,
+          "name": "Fast Chorus 2"
+        },
+        {
+          "number": 70,
+          "name": "35 Msec"
+        },
+        {
+          "number": 71,
+          "name": "55 Msec"
+        },
+        {
+          "number": 72,
+          "name": "75 Msec"
+        },
+        {
+          "number": 73,
+          "name": "115 Msec"
+        },
+        {
+          "number": 74,
+          "name": "140 Msec"
+        },
+        {
+          "number": 75,
+          "name": "155 Msec"
+        },
+        {
+          "number": 76,
+          "name": "160 Msec"
+        },
+        {
+          "number": 77,
+          "name": "170 Msec"
+        },
+        {
+          "number": 78,
+          "name": "175 Msec"
+        },
+        {
+          "number": 79,
+          "name": "180 Msec"
+        },
+        {
+          "number": 80,
+          "name": "185 Msec"
+        },
+        {
+          "number": 81,
+          "name": "195 Msec"
+        },
+        {
+          "number": 82,
+          "name": "205 Msec"
+        },
+        {
+          "number": 83,
+          "name": "210 Msec"
+        },
+        {
+          "number": 84,
+          "name": "220 Msec"
+        },
+        {
+          "number": 85,
+          "name": "240 Msec"
+        },
+        {
+          "number": 86,
+          "name": "250 Msec"
+        },
+        {
+          "number": 87,
+          "name": "275 Msec"
+        },
+        {
+          "number": 88,
+          "name": "375 Msec"
+        },
+        {
+          "number": 89,
+          "name": "460 Msec"
+        },
+        {
+          "number": 90,
+          "name": "2 Tap Ambient"
+        },
+        {
+          "number": 91,
+          "name": "3 Tap Pan"
+        },
+        {
+          "number": 92,
+          "name": "Multitap"
+        },
+        {
+          "number": 93,
+          "name": "Multitap Reverse Pan"
+        },
+        {
+          "number": 94,
+          "name": "Thickener/frozen Flange"
+        },
+        {
+          "number": 95,
+          "name": "Stereo Generation"
+        },
+        {
+          "number": 96,
+          "name": "Stereo Generation Wide"
+        },
+        {
+          "number": 97,
+          "name": "Regenerated Delay 2 Sec"
+        },
+        {
+          "number": 98,
+          "name": "Regenerated Delay 3 Sec"
+        },
+        {
+          "number": 99,
+          "name": "Regenerated Delay 4 Sec"
+        }
+      ]
+    },
+    {
+      "rom": "midifex.bin",
+      "programs": [
+        {
+          "number": 1,
+          "name": "ECHO LONG FLAT AMBI"
+        },
+        {
+          "number": 2,
+          "name": "ECHO LONG FLAT THICK"
+        },
+        {
+          "number": 3,
+          "name": "ECHO LONG HPF"
+        },
+        {
+          "number": 4,
+          "name": "ECHO LONG HPF WIDE"
+        },
+        {
+          "number": 5,
+          "name": "ECHO LONG BPF AMBI"
+        },
+        {
+          "number": 6,
+          "name": "ECHO LONG LPF WIDE"
+        },
+        {
+          "number": 7,
+          "name": "ECHO MED FLAT AMBI"
+        },
+        {
+          "number": 8,
+          "name": "ECHO MED FLAT WIDE"
+        },
+        {
+          "number": 9,
+          "name": "ECHO MED HPF AMBI"
+        },
+        {
+          "number": 10,
+          "name": "ECHO MED BPF AMBI"
+        },
+        {
+          "number": 11,
+          "name": "ECHO MED LPF AMBI"
+        },
+        {
+          "number": 12,
+          "name": "ECHO MED LPF WIDE"
+        },
+        {
+          "number": 13,
+          "name": "ECHO MED FLAT THICK"
+        },
+        {
+          "number": 14,
+          "name": "ECHO SHORT FLAT"
+        },
+        {
+          "number": 15,
+          "name": "ECHO SHORT LPF AMBI"
+        },
+        {
+          "number": 16,
+          "name": "ECHO SHORT HPF AMBI"
+        },
+        {
+          "number": 17,
+          "name": "ECHO SHORT BPF AMBI"
+        },
+        {
+          "number": 18,
+          "name": "ECHO SHORT FLAT"
+        },
+        {
+          "number": 19,
+          "name": "ECHO SHORT FLAT WIDE"
+        },
+        {
+          "number": 20,
+          "name": "ECHO XSHORT FLAT"
+        },
+        {
+          "number": 21,
+          "name": "ECHO XSHORT BPF WIDE"
+        },
+        {
+          "number": 22,
+          "name": "2TAP MED FLAT AMBI"
+        },
+        {
+          "number": 23,
+          "name": "2TAP MED HPF AMBI"
+        },
+        {
+          "number": 24,
+          "name": "2TAP MED BPF AMBI"
+        },
+        {
+          "number": 25,
+          "name": "2TAP MED FLAT THICK"
+        },
+        {
+          "number": 26,
+          "name": "2TAP SHORT FLAT WIDE"
+        },
+        {
+          "number": 27,
+          "name": "2TAP SHORT HPF PAN"
+        },
+        {
+          "number": 28,
+          "name": "2TAP SHORT BPF AMBI"
+        },
+        {
+          "number": 29,
+          "name": "2TAP SHORT LPF AMBI"
+        },
+        {
+          "number": 30,
+          "name": "2TAP XSHORT FLAT WIDE"
+        },
+        {
+          "number": 31,
+          "name": "3TAP MED FLAT PAN"
+        },
+        {
+          "number": 32,
+          "name": "3TAP SHORT FLAT PAN"
+        },
+        {
+          "number": 33,
+          "name": "3TAP SHORT LPF AMBI"
+        },
+        {
+          "number": 34,
+          "name": "3TAP SHORT BPF AMBI"
+        },
+        {
+          "number": 35,
+          "name": "3TAP SHORT HPF AMBI"
+        },
+        {
+          "number": 36,
+          "name": "3TAP XSHORT FLAT AMBI"
+        },
+        {
+          "number": 37,
+          "name": "REGEN MED FLAT"
+        },
+        {
+          "number": 38,
+          "name": "REGEN MED HPF AMBI"
+        },
+        {
+          "number": 39,
+          "name": "REGEN MED BPF AMBI"
+        },
+        {
+          "number": 40,
+          "name": "REGEN MED LPF AMBI"
+        },
+        {
+          "number": 41,
+          "name": "REGEN SHORT FLAT"
+        },
+        {
+          "number": 42,
+          "name": "REGEN XSHORT FLAT"
+        },
+        {
+          "number": 43,
+          "name": "SLAP1"
+        },
+        {
+          "number": 44,
+          "name": "SLAP2"
+        },
+        {
+          "number": 45,
+          "name": "SLAP3"
+        },
+        {
+          "number": 46,
+          "name": "SLAP4"
+        },
+        {
+          "number": 47,
+          "name": "SLAP5"
+        },
+        {
+          "number": 48,
+          "name": "REVERB SHORT GATE"
+        },
+        {
+          "number": 49,
+          "name": "REVERB MEDIUM WARM"
+        },
+        {
+          "number": 50,
+          "name": "REVERB MEDIUM BLOOM"
+        },
+        {
+          "number": 51,
+          "name": "REVERB MEDIUM PAN"
+        },
+        {
+          "number": 52,
+          "name": "REVERB LONG HPF"
+        },
+        {
+          "number": 53,
+          "name": "REVERB REVERSE"
+        },
+        {
+          "number": 54,
+          "name": "REVERB REVERSE REGEN"
+        },
+        {
+          "number": 55,
+          "name": "MULTITAP PAN"
+        },
+        {
+          "number": 56,
+          "name": "MULTITAP REVERB"
+        },
+        {
+          "number": 57,
+          "name": "MULTITAP REVERSE PAN"
+        },
+        {
+          "number": 58,
+          "name": "THICKENER"
+        },
+        {
+          "number": 59,
+          "name": "THICKENER DENSE"
+        },
+        {
+          "number": 60,
+          "name": "STEREOGEN AMBIENT"
+        },
+        {
+          "number": 61,
+          "name": "STEREOGEN THICK"
+        },
+        {
+          "number": 62,
+          "name": "STEREOGEN WIDE"
+        },
+        {
+          "number": 63,
+          "name": "STEREOGEN XWIDE"
+        },
+        {
+          "number": 64,
+          "name": "DEFEAT"
+        }
+      ]
+    }
+  ]
+}

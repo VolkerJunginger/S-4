@@ -1,3 +1,28 @@
+# Torso S-4 · ESC_CODE
+
+## Plugins 1.0
+
+[Install plugins over USB or download a ZIP](https://volkerjunginger.github.io/S-4/plugins/) · [Source code](plugins/source/) · [Source ZIP](plugins/S4-Plugins-1.0.0-Source.zip) · [Credits and licenses](plugins/source/CREDITS.md)
+
+| Effect | Version | Description |
+| --- | --- | --- |
+| CLOUDS | 1.0.0 | Stereo texture processor based on Mutable Instruments Clouds |
+| BEADS | 1.0.0 | Stereo granular processing based on Mutable Instruments Beads |
+| BUBBLER | 1.0.0 | Granular delay based on Tom Erbe’s +bubbler~ |
+| MIDIREVERB | 1.0.0 | Port of the MIDIVerb emulator with 227 programs |
+
+**MIDIREVERB requires your own original Alesis MIDIVerb, MIDIVerb II and MIDIFEX ROMs.**
+The installer checks all three locally before enabling installation. No ROMs are distributed.
+Keep any personal ZIP containing your ROMs private.
+
+Target S-4 OS 2.2.0. Back up your work before installing. The installer uses experimental mode.
+CLOUDS and BEADS support live effects in this package. The separate Factory integration for
+MATERIAL sample loading is not included. Direct installation stops
+before writing if a selected plugin already exists. The USB procedure has been tested on
+a simulated drive. Physical verification of this release is pending.
+
+---
+
 # LINK AUDIO BRIDGE for Torso S-4
 
 [Website and installation guide](https://volkerjunginger.github.io/S-4/)
@@ -163,4 +188,4 @@ Volker Junginger / ESC_CODE. Built on
 
 Independent community extension. The monochrome site uses Helvetica and the
 original ESC_CODE logo. Launcher screenshots are interface renders with example
-values. No scripts, external fonts or trackers.
+values. The LINK guide uses no scripts, external fonts or trackers.

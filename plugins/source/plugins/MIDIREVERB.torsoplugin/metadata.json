@@ -1,0 +1,7 @@
+{
+  "name": "MIDIREVERB",
+  "creator": "ESC_CODE",
+  "version": "1.0.0",
+  "main_plugin_file": "MIDIREVERB.pd",
+  "description": "ROM-based stereo MIDIVerb I/II and MidiFex"
+}

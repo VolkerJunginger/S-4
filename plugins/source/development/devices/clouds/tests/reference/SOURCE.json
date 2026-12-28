@@ -1,0 +1,7 @@
+{
+  "source_commit": "b9e8f785499ae62b0cc84fe3937239a4f777baf6",
+  "scope": "Frozen pre-optimization ESC_CODE adapter; original upstream stays separately pinned",
+  "files": {
+    "engine.hpp": "8a432e8de616cf9682759db7cf5c8bb53e0298d6efd467bede1e974737b407ba"
+  }
+}

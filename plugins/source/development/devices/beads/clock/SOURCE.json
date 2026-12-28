@@ -1,0 +1,50 @@
+{
+  "jack": {
+    "repository": "jackaudio/headers",
+    "commit": "2bfa5069718ca4f4dc091e0be845958f2d8a5ba8"
+  },
+  "files": [
+    {
+      "path": "jack/jack.h",
+      "repository": "jackaudio/headers",
+      "commit": "2bfa5069718ca4f4dc091e0be845958f2d8a5ba8",
+      "source_path": "jack.h",
+      "git_blob": "6c43e5de074fcde29e9a9608065c2f7a44274dce",
+      "size": 49735
+    },
+    {
+      "path": "jack/systemdeps.h",
+      "repository": "jackaudio/headers",
+      "commit": "2bfa5069718ca4f4dc091e0be845958f2d8a5ba8",
+      "source_path": "systemdeps.h",
+      "git_blob": "84b4ce35ff14fb23290bf969c23c55de6683927d",
+      "size": 4999
+    },
+    {
+      "path": "jack/transport.h",
+      "repository": "jackaudio/headers",
+      "commit": "2bfa5069718ca4f4dc091e0be845958f2d8a5ba8",
+      "source_path": "transport.h",
+      "git_blob": "82ee613691013351ca8a687bca8f4cf63535d471",
+      "size": 20709
+    },
+    {
+      "path": "jack/types.h",
+      "repository": "jackaudio/headers",
+      "commit": "2bfa5069718ca4f4dc091e0be845958f2d8a5ba8",
+      "source_path": "types.h",
+      "git_blob": "e4a29f72f01b6aed38f0565f7cf3fd0c07321fc5",
+      "size": 15848
+    },
+    {
+      "path": "jack/weakmacros.h",
+      "repository": "jackaudio/headers",
+      "commit": "2bfa5069718ca4f4dc091e0be845958f2d8a5ba8",
+      "source_path": "weakmacros.h",
+      "git_blob": "1fe34e2a7f3db78c822aca4bbfbb519ed543d377",
+      "size": 2301
+    }
+  ],
+  "estimator_origin": "development/devices/bits/native/clock_core.hpp; observed clock:out_1 beat ramp; BSD-3-Clause",
+  "estimator_sha256": "7aabc1c339001495a8a622afb4ac9e3ca9c2420495d9b108b123d64bfaee85cc"
+}

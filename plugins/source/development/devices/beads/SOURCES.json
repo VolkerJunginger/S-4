@@ -1,0 +1,270 @@
+{
+  "eurorack": {
+    "repository": "https://github.com/pichenettes/eurorack",
+    "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86"
+  },
+  "stmlib": {
+    "repository": "https://github.com/pichenettes/stmlib",
+    "commit": "e3bd7c9cc00e4364166f9905c0509b6ffd0535ec"
+  },
+  "upstream_status": "Official repository: desktop buildable; not verified to run on original hardware. This S-4 adapter has separate qualification.",
+  "portable_overlay": "TEST portable arithmetic; per-thread/per-instance RNG; safe exact-endpoint interpolation. Originals unchanged.",
+  "files": {
+    "upstream/stmlib/stmlib.h": {
+      "sha256": "3afc8589a951e882d9eea16b3eda8623dd6fb0079dd11dfbce817e65be6cfba9",
+      "git_blob": "a4fc9d5cc0b5f9f4784d228783ef1c5f884781d1"
+    },
+    "upstream/stmlib/utils/gate_flags.h": {
+      "sha256": "548608ba37ee125903db4ba36507a678d1cdcdecddad30b11998b19d6ad00ca3",
+      "git_blob": "0ccfac5808cfe31cce3b8929322f9388fe5b55c7"
+    },
+    "upstream/stmlib/utils/random.cc": {
+      "sha256": "145c4d7a30e373d001fd664ce6f97a475458f7dc8286252d24ca6f592e0cdb93",
+      "git_blob": "3484dac2e415a1c5c0a56162aa82dd16adec94a5"
+    },
+    "upstream/stmlib/utils/dsp.h": {
+      "sha256": "c0fad7f6b5b20f053d184614a35baf595e41f1394db53f80ac742d7467dbbe1b",
+      "git_blob": "35431f2db455e7b6564417db7753e4f27ea8eb21"
+    },
+    "upstream/stmlib/utils/buffer_allocator.h": {
+      "sha256": "5f29d58fa9fd5cb0872326cf42b17345a059940c485c6b64a44353d38e7bc2e0",
+      "git_blob": "77ddaef05acc5dcd430705b3bfe2eb22af2cdc65"
+    },
+    "upstream/stmlib/utils/random.h": {
+      "sha256": "423f01e905fa279864878f34e42136ad1eb37a33dad58739affaaab06b793e5d",
+      "git_blob": "a95021f578d7ba9cdd6a3843b4a5c1a52ec54500"
+    },
+    "upstream/stmlib/fft/shy_fft.h": {
+      "sha256": "2f94838eb928ec6f042c816e5976b9635b142465d9100e45992f66a8d7bdff6c",
+      "git_blob": "9831d25a8a1e7c0b62eea81066c9b2336d1ba407"
+    },
+    "upstream/stmlib/dsp/atan.cc": {
+      "sha256": "2bca8c181f004136a30ff24bcdc8f9b8a0765d513e9f0fd77e1dbbac8da718d1",
+      "git_blob": "ed164d8f91a1d17b70c6cb3f2f8e84d299a58307"
+    },
+    "upstream/stmlib/dsp/parameter_interpolator.h": {
+      "sha256": "4b05028c320e6946418a36e9662a4e5a142e5bfab0423835a77d074d9c7fc217",
+      "git_blob": "e213b040138f80b08424bc30f0f1ffb02ae20260"
+    },
+    "upstream/stmlib/dsp/sample_rate_converter.h": {
+      "sha256": "18e1b8481c1887d9e3c30e0f9d1373ba156029695233628fc25868c897b55653",
+      "git_blob": "9a09671962a4708b3b80f17d93658345f4c8ec35"
+    },
+    "upstream/stmlib/dsp/hysteresis_filter.h": {
+      "sha256": "63631d89cd35139ed01870e0589681600d3ce4421a4f0577e1125cdfce29ef26",
+      "git_blob": "7240b1194b9efe30a017a02bf6aa87c28bfb55ff"
+    },
+    "upstream/stmlib/dsp/rsqrt.h": {
+      "sha256": "da1483cd97e0bcfcb3734ff3bfea1c46fdcbd5a282abab7a3a4be9d5adbdeabb",
+      "git_blob": "c866fabc6eb3f022fc86b9e9b72ccbf4033f85e9"
+    },
+    "upstream/stmlib/dsp/hysteresis_quantizer.h": {
+      "sha256": "06032c1ec2e21cb7e904544f839a2a59b4c4a9f3f391918e6adfac7f68ecc243",
+      "git_blob": "a9b152be1419cc0125b0859323b582d77ba8bc1c"
+    },
+    "upstream/stmlib/dsp/atan.h": {
+      "sha256": "e386018f41ddb81acda4c56503dd38eee45a5e7d54c7328dbe07ebf362f2b333",
+      "git_blob": "8fad797eb49cbd84ef70d7db5a6b34ff0cea62ab"
+    },
+    "upstream/stmlib/dsp/polyblep.h": {
+      "sha256": "b36025a8a9b2e9a37156e45cfdee937451f788529089b51b9f490da1a5b0063b",
+      "git_blob": "30261e9868dd22493a484254f241be0ae736feea"
+    },
+    "upstream/stmlib/dsp/dsp.h": {
+      "sha256": "98b42900c4accbe9fbb2cfe2ec6fada024b57ec9a1becff008b0f35bd4fd8ddb",
+      "git_blob": "0d6bcec315f5a4a31bc495d4f419937594c59c28"
+    },
+    "upstream/stmlib/dsp/delay_line.h": {
+      "sha256": "d6d1bb8e33dedf80bfca976ca1d544fc6ef01bcb1d71a45f3946a0682fd68dcb",
+      "git_blob": "22d5c5ae27f4a00f1da753dae3d3e9993ec25cb8"
+    },
+    "upstream/stmlib/dsp/cosine_oscillator.h": {
+      "sha256": "a7f6429e8bca85aa19ce91e3f1908fd7fb1fdf378a61fe2c87717a94d6f30a97",
+      "git_blob": "27c78183bb88c9e8f7dbe04429b0d9b10955c394"
+    },
+    "upstream/stmlib/dsp/filter.h": {
+      "sha256": "f4bbf97ac8dfdea255b8a37e179ba0286978c01a12ad8d3362eaa5862cf7c326",
+      "git_blob": "46b411d2529839dc4f947274e323c07c3359e036"
+    },
+    "upstream/stmlib/dsp/units.h": {
+      "sha256": "70cf104c06f0e34ada90416f121417a13d17b6736116f0fc07063c1cd2084877",
+      "git_blob": "41ddbaff824b55e614b1712bc5f9a64946dd6d7f"
+    },
+    "upstream/stmlib/dsp/units.cc": {
+      "sha256": "0acbe230ffaa2d181ba285fce54f2fd0b2339b3ec163a1dd00c946e6bf82ea4a",
+      "git_blob": "0a69d3c193b77640f97e9992bf8a560daa6e527d"
+    },
+    "upstream/beads/gain_control.cc": {
+      "sha256": "d0371f2b2bf8cbb14b4fd07086b96661f078552dfb1b7c24b65472825cf1c8e6",
+      "git_blob": "c6bbb9ac93ab74fed1c60460e5e471f7a0fb119d"
+    },
+    "upstream/beads/resources.h": {
+      "sha256": "82b77b6b9f069981fbff13d01f9e8a6e3a0d5dc510e1638dbb73d228a72e225b",
+      "git_blob": "50337cd1544cffd72cc37cf1e78b02e89d307335"
+    },
+    "upstream/beads/gain_control.h": {
+      "sha256": "a3c91dae027e8055af874520a5557cc20f79c181f496e3e827ad8a2160f9bff9",
+      "git_blob": "79fc0c1384302dbb45faae90cd982794ff147305"
+    },
+    "upstream/beads/resources.cc": {
+      "sha256": "65bd67ca50cbed0b45939d0f02b4932964d211abc4723e58544676b9315618d7",
+      "git_blob": "aeb4523eed0abf56041a95fabd4920dd5be9c562"
+    },
+    "upstream/beads/beads.cc": {
+      "sha256": "84f7478a42a12eaab7bdf4a15e39ad2216df7a818c5cef8fa51d384bb7775837",
+      "git_blob": "4afdf7ed73b327900f781f36f2c15da6dad51e23"
+    },
+    "upstream/beads/test/makefile": {
+      "sha256": "f3e399007f3f726785af22a6c827af22179e68b41bf4d6abdf9a82343cf183c9",
+      "git_blob": "6cfe1e4313b7e32d41647fe31f6be320db82c3fa"
+    },
+    "upstream/beads/test/beads_test.cc": {
+      "sha256": "66571f389643c62645417736325f933373898a5bca7bc8a6e0299c6499ceefa5",
+      "git_blob": "bbc75723159320e414fec4a6be1cf7160e46e034"
+    },
+    "upstream/beads/dsp/modulated_parameter.h": {
+      "sha256": "dfbe27564d0c0fece825f6305b7bdd78de72557b5f39bb5fc7579a2461785bd2",
+      "git_blob": "bc63511f3612c04a179e6cfc545ba81a6aab7c6a"
+    },
+    "upstream/beads/dsp/granular_player.h": {
+      "sha256": "97e7b6680b08d738af519700b2853ff845d928e383d287541116d4f64dc83e71",
+      "git_blob": "28238485ae8cb859866642b8d4519d2548816754"
+    },
+    "upstream/beads/dsp/grain_envelope.h": {
+      "sha256": "060d2ab2692b4498e362e283bd83357eada84f71a42f01c379658618b74679dc",
+      "git_blob": "fb7649b6df2b69048dbf17d89fef7193e4222c9a"
+    },
+    "upstream/beads/dsp/delay_controller.h": {
+      "sha256": "66c437e87a1874d2ad4f689526848e2f38484932576ae9d886aff43771fe61d6",
+      "git_blob": "caf878a0e5fc317d0afe2f34f4fb537c79ed62b0"
+    },
+    "upstream/beads/dsp/trigger_generator.cc": {
+      "sha256": "c2435554fd3b49f1e64bb344bc4847c569d4e6e50f3fffb8de68334bc0393964",
+      "git_blob": "15927d80a0623b3375eddf64f4ce1de321f5bca7"
+    },
+    "upstream/beads/dsp/delay_granular_player.h": {
+      "sha256": "0d4f9701c430c19d1db1a36db4d63aefa168c675b87ce8b845fb742822120a70",
+      "git_blob": "4d91ed46c1cf192225c052b97476c1cad7f8a246"
+    },
+    "upstream/beads/dsp/processor.h": {
+      "sha256": "aaf1efb34883c926dd2fb9698d2e72323dc54605f817b7894ab25047bc2508e5",
+      "git_blob": "f01765b59ae3afffc1521b1388311a7e776aaa82"
+    },
+    "upstream/beads/dsp/multitap_delay.h": {
+      "sha256": "3d92a32fb840628679b379479010c7cb4efec7db595a730cf4fd41e33b761c67",
+      "git_blob": "f8229f848f325d600b670f1b04a56b044556be70"
+    },
+    "upstream/beads/dsp/sample_rate_conversion_filters.h": {
+      "sha256": "d802e732af772be766f2c0e04bf5f3a906a57ffdd547523a58f520cf1e85ccce",
+      "git_blob": "cdfe55080e617bf8afd7f91464779ea60f83dc47"
+    },
+    "upstream/beads/dsp/synth.h": {
+      "sha256": "e7e354eb1b8982194b529b7dbc11df760e09ca2f17acf249b18ce3dfd9cf9808",
+      "git_blob": "6d08d36e8fdbd1f172088fd78c7373420ea12b0f"
+    },
+    "upstream/beads/dsp/frame.h": {
+      "sha256": "1bcde0345cad55f8fbb080d0594dcc19ff735947543ab226cdeba66db2a79302",
+      "git_blob": "fcdd66223ec313cb0d9c023517cc4ee3e30e7397"
+    },
+    "upstream/beads/dsp/trigger_generator.h": {
+      "sha256": "6742a15825fc41986af7b13d8924baa069489274793bf516b41701b91df6fc2c",
+      "git_blob": "af03bb7946d4df041789746f2a67fea0bb0810a1"
+    },
+    "upstream/beads/dsp/wavetable_granular_player.h": {
+      "sha256": "ccf74e920eec69d521cfe960736ea953417e4d38014bc78a7bd6c8c143fd6ee0",
+      "git_blob": "724794a48432ba87995a18d75e41b8878600e36d"
+    },
+    "upstream/beads/dsp/randomized_parameter.h": {
+      "sha256": "120d95508ab8e8dd9ba9a2592409832f1890f24c001044397ec4b5bd5515d4dc",
+      "git_blob": "3fe028aadbbb878e9c371efc2577bfd4218ea017"
+    },
+    "upstream/beads/dsp/delay_clock.cc": {
+      "sha256": "a7f4bcd50e5544f27da9380cd8988b1d8b72d8329d1a7bdee692a7b1606dcee3",
+      "git_blob": "7e1c72dc1fe92b3161b1cc6e7016339be56630fc"
+    },
+    "upstream/beads/dsp/delay_controller.cc": {
+      "sha256": "7893b105c34572bdb7bca2e6c08ce2be68cf3c7272c421afd1b3842631236ed7",
+      "git_blob": "60f95678610896beb7f186e3b17833f68ec90e1e"
+    },
+    "upstream/beads/dsp/sine_oscillator.h": {
+      "sha256": "3f9833b35c29020347a25243692ae430235e47bb09d4f887b99b35f413d83e64",
+      "git_blob": "4107ff53d433cfaae017051c3e695d6a10069585"
+    },
+    "upstream/beads/dsp/mu_law.cc": {
+      "sha256": "67614c864a3789060836bb7ab208658bf55ffac69912c3600f060f090c747d8c",
+      "git_blob": "536ca28af0d99186fb08402f330f667db86495b4"
+    },
+    "upstream/beads/dsp/granular_processor.h": {
+      "sha256": "0e99de3c67597ec08aaab6ddf49a0e5948df28fca21bb4f1a36c319939269e4e",
+      "git_blob": "8b1039ee1d1b34e8acf6c97626d7a0f0616f3742"
+    },
+    "upstream/beads/dsp/voice_stealing_envelope.h": {
+      "sha256": "e3b4afe4359207e456ab4e8a4ba47351390137c709c70bd30cd0a9486800181e",
+      "git_blob": "44cba00b188460fb78d3e3f34a3d5be3d9654389"
+    },
+    "upstream/beads/dsp/processor.cc": {
+      "sha256": "9d3acbbc9828240def58a9866429cb12ba4deaf9537fce4ba15ef1dbe9380ec1",
+      "git_blob": "1bcd1ced8ed9ee1e060f7764543cd3713d9453f9"
+    },
+    "upstream/beads/dsp/mu_law.h": {
+      "sha256": "331eee3a3cc94fa8e9dd539c9cda13bbf7628d183bd5b85e3fcbba75d1559cae",
+      "git_blob": "4b5793f9b7f655de72c5909b42bf53552ac8385c"
+    },
+    "upstream/beads/dsp/wavetable_grain.h": {
+      "sha256": "5d228f7197a70904da92e61d451d6e89ef15aa41c341de3f98a6056130d11db2",
+      "git_blob": "a612fcb1c25fa60066240bf903870db3edeef875"
+    },
+    "upstream/beads/dsp/delay_line.h": {
+      "sha256": "3cc2594615519c5bda87a4718e61c6d8cc24a94d840f15d53e19ff68b1008e83",
+      "git_blob": "8d16bfd96e4b699012b389def406f59a749e5714"
+    },
+    "upstream/beads/dsp/grain.h": {
+      "sha256": "d04b369f97dd10fb673448a1b7d1124f130862e9e703719ec549d620b5c4bc2d",
+      "git_blob": "33c14b40851a782e852064b28f4ae4e49a8bdbb1"
+    },
+    "upstream/beads/dsp/tap.h": {
+      "sha256": "74ff3494e07e477c335e07262813eaf687ce30d9a4b55dadefe0d767636a4226",
+      "git_blob": "6c35304e8ae5111f4c91378cd750afee12a35004"
+    },
+    "upstream/beads/dsp/synth.cc": {
+      "sha256": "2244105032dcb2b3592a94348f50b96bfcfb64548db6e75ec88f8e413cd9b6cb",
+      "git_blob": "32d4d612ded33f201496c97e92394a00de7176d9"
+    },
+    "upstream/beads/dsp/wavetable_voice.h": {
+      "sha256": "cd24cfba7542ad472f0ad5d82cd26bf683c1a78bfa7960a3bcd1876802864a65",
+      "git_blob": "1cbfcfe8af1f3af84751a734ad7498745f6a6ec3"
+    },
+    "upstream/beads/dsp/delay_clock.h": {
+      "sha256": "f7c45b0b8505fcd3abf973ef938c8179bb15adc8612e5d9677cc30387efc8124",
+      "git_blob": "f35d900686ba896837d0c4e5003b07a3b268f5f2"
+    },
+    "upstream/beads/dsp/delay_grain.h": {
+      "sha256": "31bf347818a54406a5665ea156200d04197e628abb438f9c2383f37bfb93ef6c",
+      "git_blob": "8a1663dec2b2cdf68e4c828ac05b01f97be9703a"
+    },
+    "upstream/beads/dsp/limiter.h": {
+      "sha256": "c589a0c818a12d2421068b0c55d9d2e1a5be67f9caa907ab1d44b80a46bfdd6a",
+      "git_blob": "fec7be09db9eefd72e5595f0668a8514c0f62f8b"
+    },
+    "upstream/beads/dsp/fx/reverb.h": {
+      "sha256": "fd37b7ce1ff499ad6cea45fde0217e11219006be233b403c4d54d20eb5465a6a",
+      "git_blob": "f26ea89f32f00ba588cf5d815fb63c6b41537580"
+    },
+    "upstream/beads/dsp/fx/fx_engine.h": {
+      "sha256": "68e8c2e6455e241a00d916a09d3f73be8702449cdb86143aa82b6219e7185513",
+      "git_blob": "d5ca01b1bad6300e82885c8218cd3c2927a34f58"
+    },
+    "upstream/beads/dsp/fx/wow_and_flutter.h": {
+      "sha256": "97fbb09344c581bfed1ddfa77e767c03ea48eb10bdf48616acde1d6049a328a9",
+      "git_blob": "559c82d633ed0c341ffd099db2b91abb4d8725aa"
+    },
+    "sdk/m_pd.h": {
+      "sha256": "5078e20cc954170d2b06fb92678a4b1aba996c003e265c6785173ef7732dc811",
+      "git_blob": "40c180d2f1e8fcc926b98461d76df9078928b1c8"
+    },
+    "sdk/LICENSE.txt": {
+      "sha256": "a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489",
+      "git_blob": "a56a51eb52d9cccdb7ab74e8f7ce6c037cdad42c"
+    }
+  }
+}

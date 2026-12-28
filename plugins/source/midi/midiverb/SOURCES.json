@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "repositories": {
+    "thement/midiverb_emulator": "b92e133c5c7db8d7a2fcbbffe4eed41945a3da2b",
+    "emeb/MIDIVerb_RE": "8ae01966ff13416872f38ede2c0f4fd7c7947788",
+    "VolkerJunginger/OP-1": "6b28a77ed98cb0650caaf37db6b83e4a858413be"
+  },
+  "files": {
+    "reference/dasp16.h": {
+      "sha256": "41b1e9f9c4feeac4f8ae841cf20ab255f91146d3449427ba47c45a7a02a2f3f9",
+      "upstream": "thement/midiverb_emulator"
+    },
+    "reference/names-midiverb.h": {
+      "sha256": "72644f40d4da9b57a087e1453ea4b695a1ddefaea37eef4e57fba44606ea193a",
+      "upstream": "thement/midiverb_emulator"
+    },
+    "reference/OP1-screen.svg": {
+      "sha256": "63a3272d32b42905ee7028499bd829fa2bc395c0b8f010d9a7ae7b69b56e4e00",
+      "upstream": "VolkerJunginger/OP-1"
+    },
+    "reference/names-midiverb2.h": {
+      "sha256": "1b2feb688036b6dfda155422857e54abbe1fe0d598e370bb3158b9407f34a8e5",
+      "upstream": "thement/midiverb_emulator"
+    },
+    "reference/names-midifex.h": {
+      "sha256": "95061c8f8b035621e1cb3781c1de5d519c5d03fd3ead20a121a7c1af5ba386e6",
+      "upstream": "thement/midiverb_emulator"
+    },
+    "reference/lfo.h": {
+      "sha256": "16a6f75780598aeb517b2c832aac91820fd0d20d289666c2eb87f0964ce2ebfb",
+      "upstream": "thement/midiverb_emulator"
+    }
+  },
+  "reference_status": "Unmodified DASP/LFO/name headers; OP-1 SVG retained as design reference. No ROM payload."
+}

@@ -1,0 +1,18 @@
+{
+  "CLOUDS": [
+    "esc_clouds_v009~.pd_linux",
+    "7f5c98e4225f7deb5876f2c2dcdc1a4f03b0f5f47dca295f02eb8b4294e620c2"
+  ],
+  "BEADS": [
+    "esc_beads_v013~.pd_linux",
+    "7c6e85bcd6f81679f14f8cc44e07a0de5d2efef55768b5cbdec7b30336357f47"
+  ],
+  "BUBBLER": [
+    "esc_bubbler_v003~.pd_linux",
+    "9df444ad20998e5d859fd93b7ad73b34718e1e415b5f89fd9e8a2dfd7ea6c53e"
+  ],
+  "MIDIREVERB": [
+    "esc_midireverb_v002~.pd_linux",
+    "f2262f0318638b5f83743ce5fa79726d3167d4187362c1181bab4cd405410873"
+  ]
+}
