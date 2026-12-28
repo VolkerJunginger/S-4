@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.27 — 2026-12-28
+## 0.2.27 — forthcoming (hardware-qualified 2026-12-28)
 
 - Automatic IPv4 link-local networking in USB Computer mode without Internet Sharing; preserved existing USB addressing and safe role transitions.
 - Stable S-4 tempo authority with filtered clock estimates; Sync to Incoming Audio aligns local monitoring to the shared global receive latency.
