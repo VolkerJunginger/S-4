@@ -17,8 +17,11 @@ Keep any personal ZIP containing your ROMs private.
 
 Target S-4 OS 2.2.0. Back up your work before installing. The installer uses experimental mode.
 CLOUDS and BEADS support live effects in this package. The separate Factory integration for
-MATERIAL sample loading is not included. Direct installation stops
-before writing if a selected plugin already exists. The USB procedure has been tested on
+MATERIAL sample loading is not included. In desktop Chrome or Edge, select the S-4 drive once.
+The browser remembers the drive if permitted. Install on S-4 skips current plugins,
+updates recognized older versions and protects unrecognized files. Keep the drive
+connected until verification completes. On a reported write failure the installer
+attempts to restore the previous files. Back up before installing. The USB procedure has been tested on
 a simulated drive. Physical verification of this release is pending.
 
 ---

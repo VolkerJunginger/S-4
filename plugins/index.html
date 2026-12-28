@@ -90,7 +90,7 @@ article summary{font-size:13px;color:white;padding:10px 0}article details{margin
 #list{white-space:pre-line;font:14px/2 monospace;margin:14px 0}#note{min-height:22px;margin:0}#check{border:1px solid #777;padding:9px 14px;min-height:44px;text-decoration:none}
 @media(max-width:1000px){.grid{grid-template-columns:1fr 1fr;gap:28px}.intro{gap:20px}}
 @media(max-width:570px){.grid{grid-template-columns:1fr}.actions{gap:14px}main section{padding-block:26px}}
-</style>
+progress{width:100%;accent-color:white}#drive{margin-right:12px}article small span{display:block;color:#ddd;margin-top:6px}#change{font-size:13px}</style>
 <body id="top"><header class="header wrap"><a class="brand" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAABUCAYAAABgIc5dAAAb9klEQVR4nO1d
 CbSdVXXed3h5CYMQBgMIKBQoIhAEFJwAiziUIVRtKa2CBSfUWgsKSEFGBbQW
 kVKRQpegtoUiFSilSFtExACFME9FqZJACEqQhAzvvTu4Dv2+rI/NPv//3/tu
@@ -254,15 +254,17 @@ Tr7EtOBNt0oCWob9cHjiksYpZburuPWcUnHV57SunEpBFSpJpyd+Aw0I21qD
 o22IAAAAAElFTkSuQmCC" alt="ESC_CODE"></a>
 <nav><a href="#plugins">Plugins</a><a href="#installation">Installation</a><a href="#credits">Credits</a><a href="https://volkerjunginger.github.io/S-4/">LINK Audio Bridge ↗</a></nav></header>
 <main class="wrap"><section class="intro"><div><p class="eyebrow">TORSO S-4</p><h1>PLUGINS</h1><p class="lead">Four stereo effects for the S-4. Choose the ones you want and install them over USB.</p></div>
-<div><div class="meta" id="count"></div><div class="actions"><button id="install" class="button">Install on S-4</button><button id="check">Check drive</button><button id="download">Download ZIP</button></div><p class="note" role="status" id="note"></p></div></section>
+<div><div class="meta" id="count"></div><div class="actions"><button id="install" class="button">Install on S-4</button><button id="check">Check drive</button><button id="download">Download ZIP</button></div><div class="meta"><span id="drive">No drive selected</span><button id="change">Change drive</button></div><progress id="progress" hidden></progress><p class="note" role="status" id="note"></p></div></section>
 <section id="plugins"><div class="row"><h2>Effects</h2><button id="all">Select all</button></div><div class="grid" id="cards"></div></section>
 <section id="installation"><h2>Installation</h2><div class="grid">
-<div><h3>01 &nbsp; Connect</h3><p>Back up your projects. Connect the S-4 in USB storage mode. Use desktop Chrome or Edge for direct installation.</p></div>
-<div><h3>02 &nbsp; Install</h3><p>Choose the S-4 drive and confirm experimental mode. For manual installation, extract the ZIP at the drive root. Skip existing plugin folders. Do not overwrite them.</p></div>
+<div><h3>01 &nbsp; Connect</h3><p>Back up your projects. Set the S-4 to USB device mode, then enter USB mass storage mode. Use desktop Chrome or Edge for direct installation.</p></div>
+<div><h3>02 &nbsp; Install</h3><p>Choose the S-4 drive once. Allow write access and confirm experimental mode if needed. For manual installation, extract the ZIP at the drive root. Skip existing plugin folders. Do not overwrite them.</p></div>
 <div><h3>03 &nbsp; Restart</h3><p>Wait for copying to finish. Eject the drive safely, then power the S-4 off and on again.</p></div>
 <div><h3>04 &nbsp; Load</h3><p>Hold CTRL and press the effect slot button until USER is highlighted. Release CTRL, select a plugin and press △.</p></div></div>
+<p class="note">Check drive reads installation status. Install on S-4 skips current versions and updates recognized builds. Modified files are protected. Keep the drive connected until verification finishes. Only the drive handle is remembered by this browser.</p>
 <p class="note">CLOUDS and BEADS run as live effects. Loading samples in MATERIAL requires a separate Factory integration for OS 2.2.0. This USB installer does not install it.</p>
 <p class="note">The ZIP includes the experimental mode flag. If you include MIDIREVERB, the ZIP contains your own ROMs. Keep it private.</p></section>
+<!--SAMPLE-BROWSER-->
 <section id="credits" class="credits"><h2>Credits &amp; source code</h2><p><a download href="S4-Plugins-1.0.0-Source.zip">Download all four source trees (ZIP)</a> · <a href="SHA256SUMS.txt">Checksums</a></p>
 <p>S-4 ports and interface by Volker Junginger / ESC_CODE. <a href="https://github.com/VolkerJunginger/S-4/tree/main/plugins/source">Source code ↗</a> · Built with Pure Data by Miller Puckette and contributors. BEADS uses JACK headers by Paul Davis, Jack O’Quin, Grame and contributors (LGPL 2.1 or later). Installation workflow inspired by <a href="https://slywriter.net/s4tools/#plugins">s4tools</a> by oneslywriter.</p>
 <p><b>CLOUDS &amp; BEADS</b> · <a href="https://github.com/pichenettes/eurorack">Mutable Instruments</a> and <a href="https://github.com/pichenettes/stmlib">stmlib</a> by Emilie Gillet (MIT). BEADS contributors include Frédéric Meslin and Oliver Rockstedt. Adapted CLOUDS artwork by Emilie Gillet, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
@@ -298,19 +300,20 @@ const selected=()=>data.filter(d=>$(d.name).checked).map(d=>d.name)
 const ready=()=>Object.keys(hashes).every(n=>roms[n])
 for(const d of data){
 const m=d.name==='MIDIREVERB'
-$('cards').insertAdjacentHTML('beforeend','<article><label style="margin:0" for="'+d.name+'"><img alt="" src="'+d.img+'"></label><label><input type="checkbox" id="'+d.name+'" '+(m?'disabled':'checked')+'>'+d.name+'</label><small>'+d.v+'</small><p><b>'+d.kind+'</b><br>'+d.desc+'</p>'+(m?'<button id="rom">Add ROMs · 0/3</button>':'')+'<details><summary>Controls</summary>'+d.controls.map((c,i)=>'<div>'+(i+1)+' &nbsp; '+c+'</div>').join('')+'</details></article>')
+$('cards').insertAdjacentHTML('beforeend','<article><label style="margin:0" for="'+d.name+'"><img alt="" src="'+d.img+'"></label><label><input type="checkbox" id="'+d.name+'" '+(m?'disabled':'checked')+'>'+d.name+'</label><small>'+d.v+'<span id="state-'+d.name+'"></span></small><p><b>'+d.kind+'</b><br>'+d.desc+'</p>'+(m?'<button id="rom">Add ROMs · 0/3</button>':'')+'<details><summary>Controls</summary>'+d.controls.map((c,i)=>'<div>'+(i+1)+' &nbsp; '+c+'</div>').join('')+'</details></article>')
 $(d.name).onchange=refresh
 }
 function refresh(){
 const names=selected()
 $('count').textContent=names.length+' of 4 selected · S-4 OS 2.2.0 · v1.0'
 $('all').textContent=names.length===(ready()?4:3)?'Clear selection':'Select available'
-$('note').textContent=pack?'New installs only · Experimental mode required':'Local preview · Drive access and downloads are off.'
+$('note').textContent=pack?'Install or update · Experimental mode required':'Local preview · Drive access and downloads are off.'
 $('MIDIREVERB').disabled=!ready()
 $('rom').textContent=(ready()?'Verified ROMs':'Add ROMs')+' · '+Object.keys(roms).length+'/3'
 $('list').textContent=Object.entries(hashes).map(([n,[s]])=>(roms[n]?'✓ ':'○ ')+n+'  ·  '+s/1024+' KiB').join('\n')
 for(let id of ['install','download'])$(id).disabled=!names.length||busy
-$('check').disabled=busy
+for(const id of ['check','change','all','rom'])$(id).disabled=busy
+for(const {name} of data)$(name).disabled=busy||(name==='MIDIREVERB'&&!ready())
 }
 $('all').onclick=()=>{let on=selected().length!==(ready()?4:3);for(let d of data)$(d.name).checked=on&&!$(d.name).disabled;refresh()}
 $('rom').onclick=()=>$('modal').showModal()
@@ -352,10 +355,193 @@ entries[prefix+path]=b
 entries[flag]=new Uint8Array()
 return entries
 }
+// Store only the directory handle. Never persist ROMs or use a saved handle to
+// write without a new Install gesture. A passive check never asks for permission.
+const legacy={"CLOUDS":[{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"83fd6e92647f2253a5320981dec75dd7193f9184c19566f73050b9149f76d998","CLOUDS.pd":"058ae58bd8dbcea29ca280a313e35921572f608a1baf5d9952d2bc7751a92605","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"40c60b9bb2b4f4c6c0f1b43b140262bd42ca5a579d8feb442a0ac16784c31e5a","esc_clouds_v009~.pd_linux":"7f5c98e4225f7deb5876f2c2dcdc1a4f03b0f5f47dca295f02eb8b4294e620c2","metadata.json":"c3c91bd80c67512e17a09f8f62c2eb178f3c9d5a72ced9f55ecd121e0d59c6db"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"3d44ab0c70ea6f47f307a3116621f30208ed56de53b6752de880bd884d734b31","CLOUDS.pd":"b55a655953846045c29ddd31b2f234ef21d1b049dc81dd69c210e7caf008b623","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"23a989ce6dfa96c1042c343a0922c9faf25725167a0b9cccf6d1058d160b7afc","controls.json":"b2ea8f80eb7c4a906fd45d465500874fca753084567017c9bdb5ed7bc2d24218","esc_clouds_v001~.pd_linux":"612f5ff1d934381e053acffffa1839d0e1f37b377d6c136e5c8151fd8922079d","metadata.json":"8c4be4e80dcac5a00bafe661450751c64a412393e59bc9982a8c26be14b686c0"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"a0fda2205feb7ce4b940175ffb47934d186ef9e4fb03262ff4ac9f8d23ac3680","CLOUDS.pd":"b55a655953846045c29ddd31b2f234ef21d1b049dc81dd69c210e7caf008b623","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"11cab99db00fdd02e0de10598d876bf76c69cd9ae9d52f7181f3c813c2aab77b","controls.json":"b2ea8f80eb7c4a906fd45d465500874fca753084567017c9bdb5ed7bc2d24218","esc_clouds_v001~.pd_linux":"612f5ff1d934381e053acffffa1839d0e1f37b377d6c136e5c8151fd8922079d","metadata.json":"e3406f4b629d9e1c70595e99cefb43dde3a79e7e3b845c67c98789fec93eb7c7"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"3d44ab0c70ea6f47f307a3116621f30208ed56de53b6752de880bd884d734b31","CLOUDS.pd":"9d7f8ad15cccb00fa2da1a16be8561e3b30aa176431bf24446ba89fbacc31239","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"e8d1dde6195dff48d83b1d31685a95a6c2a107eb125f499eb19a5ac163b848c1","controls.json":"b2ea8f80eb7c4a906fd45d465500874fca753084567017c9bdb5ed7bc2d24218","esc_clouds_v001~.pd_linux":"612f5ff1d934381e053acffffa1839d0e1f37b377d6c136e5c8151fd8922079d","metadata.json":"2cbfcab19e6b06ffa9c81aa476acddf07ae1feaf8125cb756a694c3996272ad2"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"e59805ddb6e244ddb33a5f84e88917e5fa80479c069f17c6ffda904112c7907c","CLOUDS.pd":"7a5c832426545c336924d255dde512f1f486c00f3bea8f6c7f0b1ed2862b1b7e","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"a37820b6e7200bb66c5a70f9ec77224d7b2f90f64e1f41b44a91b6c953683170","controls.json":"725860e2095a26a773f75c1cb66e8c1bf66a37aacc6cb28b5d7621d5b9098331","esc_clouds_v001~.pd_linux":"612f5ff1d934381e053acffffa1839d0e1f37b377d6c136e5c8151fd8922079d","metadata.json":"73049c9200b4296a00ad9861a147770f34294f7e16c5f3a82b8c33f22f2ba922"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"e59805ddb6e244ddb33a5f84e88917e5fa80479c069f17c6ffda904112c7907c","CLOUDS.pd":"20b09006d9b08eefffa00ed0d158ef1c83f891d8ab2045ba73c60bfbf8799d68","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"72bcdbd68b40a8eb10d10776b1738bfcace2293b189e8cd1862544d3ef504525","controls.json":"725860e2095a26a773f75c1cb66e8c1bf66a37aacc6cb28b5d7621d5b9098331","esc_clouds_v002~.pd_linux":"117991f54b9b4d7c2582bfb1b57307ebdb7e1db97f42b73b72957725da26b22d","metadata.json":"878450fef1ef6b71e6e7a73bb2f5d8ed58af9a970cc54c6d5ce043bef2839c7e"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"e59805ddb6e244ddb33a5f84e88917e5fa80479c069f17c6ffda904112c7907c","CLOUDS.pd":"e6ba2b981a76d2aeaf66b5c1a89f011a853f9ccb7de86f76be40b2455b8eaf79","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"4b6759f7511f756daaec83f1974d224e4d15c0c495fad5817a70f66e800a828a","controls.json":"c653c662822b3a47f4532584175c600da8b8f33109365e8a310b218cdbe3229b","esc_clouds_v003~.pd_linux":"139552bda077dbedc3e89d39b511de9f902cdb11006e475b284d356596f75c58","metadata.json":"25d68bd02c3409b105966d3c8644cdb4cb4167a37316b203ecf9375071c1c084"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"e59805ddb6e244ddb33a5f84e88917e5fa80479c069f17c6ffda904112c7907c","CLOUDS.pd":"67a07ebf0d1fe3f1df5e34525f858265f7508f58851875bb53a241a5838c392c","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"59f211cd464f698e6913ae30209f3e29505298680043a9fe5268aa3747e0ea88","controls.json":"146794857c0178b711f5ba1bfef576816163bffbc000224f8b41ffcc14f46d1f","esc_clouds_v003~.pd_linux":"139552bda077dbedc3e89d39b511de9f902cdb11006e475b284d356596f75c58","metadata.json":"4cdd74eaebbfe320761d1f1cc1adee5bd6d7d51f74e843fd0df9138aa778b926"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"e59805ddb6e244ddb33a5f84e88917e5fa80479c069f17c6ffda904112c7907c","CLOUDS.pd":"d003dfde5e07a58930f8842a7363805578149495db38f2070beaa20ea27bc626","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"78e298f952e1660e7b7fdfa2212500085638e297abcc0b46f5023a30ba9b5ab7","controls.json":"2faacfa8489335c268c29b58c81b96a162c4608d329f195796b8e427e0e4769e","esc_clouds_v003~.pd_linux":"139552bda077dbedc3e89d39b511de9f902cdb11006e475b284d356596f75c58","metadata.json":"eaf3ef6f9f7ff2c6340172abf1542feb9a182e59ba968bbdfab2f83ff8fb9264"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"e59805ddb6e244ddb33a5f84e88917e5fa80479c069f17c6ffda904112c7907c","CLOUDS.pd":"d20fae94b3b1b145d69af5a43726765f2eea9128f123f0912bed44961c3b5d47","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"76325781594d4acd36ef0e50cd93fd8f225a4df7f4e154f80ed4e381b2f4a3f6","controls.json":"2faacfa8489335c268c29b58c81b96a162c4608d329f195796b8e427e0e4769e","esc_clouds_v003~.pd_linux":"139552bda077dbedc3e89d39b511de9f902cdb11006e475b284d356596f75c58","metadata.json":"48cae7d0259316d26b7816bc16e2eba81ad86eccef7feda9c650cee3983cc2b2"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"e59805ddb6e244ddb33a5f84e88917e5fa80479c069f17c6ffda904112c7907c","CLOUDS.pd":"8e88ca44cda80ed8ba91be7f5e98f9bb3b34789af84d40fc5c1c8b6983f788b7","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"6aa2ed59700989bc12f2555bef4a1c6295a3c4cdc6b38b3e65aba9967070390c","esc_clouds_v004~.pd_linux":"7a903222b66eda777dfae9ed2cd08eb3a1655f5c12c6e214459bae2045a881d8","metadata.json":"6a925ec9388e69ce35c4b63a11ef4459a9bb0f93f96e165906871c96c01f0190"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"4215795d6c8303af244e0bd1954faeb5370e9b7354e9ae5d361e0ab08d66fc77","CLOUDS.pd":"a0b3a083ad452d761d02034e814da289f6d0831131ddb12d9e52ad9209d96089","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"efe0f873bae2b0ca27f5967f8685515bd0c88ab4eed318be05179f5f1253baed","esc_clouds_v005~.pd_linux":"5d836547cbfe599c9845054e2a79d526694434449df5fb0ac3778eb2eb098355","metadata.json":"40767026e81da89e8dbe34a2049f7627b1ea75ac01457bd0ae5372dd2485eff4"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"4dddea3041d64b6fc331aa83b2937356b8d9bb3df1b0a5e6cdadec1e1b786b4a","CLOUDS.pd":"52aa18e05fe5e6e4a2a28e337fb4621a77d7eeac0fa2b18d4449df1a3772f068","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"efe0f873bae2b0ca27f5967f8685515bd0c88ab4eed318be05179f5f1253baed","esc_clouds_v006~.pd_linux":"acd67762f2bdbb0299c14bf1d8b855edfc8777982a7b21be43387e81a3742e67","metadata.json":"2c1b36e505069b7b1cf12ffdaa6bd65e56880f3bb940f035c87321b0c35a4a26"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"471e709c166a6aa0b16bd2585d9c7a63be3c177be06d899b90e19739028e8367","CLOUDS.pd":"52aa18e05fe5e6e4a2a28e337fb4621a77d7eeac0fa2b18d4449df1a3772f068","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"efe0f873bae2b0ca27f5967f8685515bd0c88ab4eed318be05179f5f1253baed","esc_clouds_v006~.pd_linux":"acd67762f2bdbb0299c14bf1d8b855edfc8777982a7b21be43387e81a3742e67","metadata.json":"679272c908c25aa17562146a12c62c900ede67f85cc451fa9274d9cd2a108f20"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"ed92be36ce11eb000cd95cb59a749d51d262145ca5715778492c5bd74121a1d9","CLOUDS.pd":"a7cc2661c5880d72dfb121d3ba21387641d0ba2b5fa2c3a38f821e4a5037a021","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"40c60b9bb2b4f4c6c0f1b43b140262bd42ca5a579d8feb442a0ac16784c31e5a","esc_clouds_v007~.pd_linux":"b8fa31ccd61a3007cdad72fb2685a9c3ba291d8bb914d12ba18b28953fb2dd6e","metadata.json":"7944708064b2a775f7b61f96651116148e5c1454884c69355f2dbf8747ef45fc"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"032a84e99e461b5fcb9a1e3e432139692bf54d123ff3d1086e011d4111fd7aae","CLOUDS.pd":"a7cc2661c5880d72dfb121d3ba21387641d0ba2b5fa2c3a38f821e4a5037a021","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"40c60b9bb2b4f4c6c0f1b43b140262bd42ca5a579d8feb442a0ac16784c31e5a","esc_clouds_v007~.pd_linux":"b8fa31ccd61a3007cdad72fb2685a9c3ba291d8bb914d12ba18b28953fb2dd6e","metadata.json":"fa4dd35aebde404e19311d8bedad797ac9bbd74b34a1a2918026c0e4062dd1ec"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"83fd6e92647f2253a5320981dec75dd7193f9184c19566f73050b9149f76d998","CLOUDS.pd":"3a17013fc72bbd6f7f408a7a4267cc16adc3d152fd8cf9d2f84e45c42b868a90","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"40c60b9bb2b4f4c6c0f1b43b140262bd42ca5a579d8feb442a0ac16784c31e5a","esc_clouds_v008~.pd_linux":"a2324ad45706c691c8c7682e827ad366b373af41c78be005959a2dc69dc032f7","metadata.json":"db38ee12ddca0e54b9ac01fdd0c5f0d4b3fc42a2c9b0e04e9198e67bbff5deef"},{"ARTWORK-LICENSE.md":"ce818611423a038e29e2402e1f41ebc2c7c24003a407c434f4225ad5e7400a53","CLOUDS.glsl":"83fd6e92647f2253a5320981dec75dd7193f9184c19566f73050b9149f76d998","CLOUDS.pd":"058ae58bd8dbcea29ca280a313e35921572f608a1baf5d9952d2bc7751a92605","LICENSE.txt":"77c78c5b222d76b117dbd5d9db586b074a0b80b857727077107286e3862a7bf3","README.md":"048eda69f31ac96fd33d27916e7fca076cd4f2b0963b911a880b8dc6c41c00f7","controls.json":"40c60b9bb2b4f4c6c0f1b43b140262bd42ca5a579d8feb442a0ac16784c31e5a","esc_clouds_v009~.pd_linux":"b97949533beb973c11e692e7c91ade59b2edfec7259146f09732d89f7677f6d3","metadata.json":"50c02cf134fba4626c86489e4af742052805eca655060a279a13e2e0702ad1b3"}],"BEADS":[{"BEADS.glsl":"5bc68f390be3a172a7c7db56f5e4c1e9373c06958acd94a239c759e22dacddf6","BEADS.pd":"2d7ed5dc7d07baf8916d4f7fe12dbb90cb8afee317f4b36aa0e11fbd8492e8bf","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"591a9161046ff6eba44dddaa81943dc4e7117117027e4debe6700bd981ba4849","esc_beads_v013~.pd_linux":"7c6e85bcd6f81679f14f8cc44e07a0de5d2efef55768b5cbdec7b30336357f47","metadata.json":"420a57a2e7e0c25cdb99b034f5a35fc7a51e44a871db4bc29da15216f79091af"},{"BEADS.glsl":"0e4bc580a5f156e6f31cdeb1bac9134b4b4715f8a4842d81f3ad022ee84e59ad","BEADS.pd":"8bd94ea59178a26efaec61407049445c76acb525f8e6436dd74bd5b986e7a49f","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"9e0257d3863394429f28754c3c686f7883261e41ee75777a67ab32e8606fbd7d","controls.json":"959622bd3e5e307c4c307cb7ff130fce854a1503a987743baa521059c107e73e","esc_beads_v001~.pd_linux":"474e296db11509c362127a4121bb06ea4762afe13390224f0d97f5c932941c49","metadata.json":"84d41aa2e6609df045fc4f18c205ee3e4c677d898b27577a1cae7d74d621071f"},{"BEADS.glsl":"d22fbe4df3a6ac2ac8f59dde76958155869ae7057f070ba8e001bb948e1cc6fe","BEADS.pd":"13a6d84020c0e58ea8d695d2df7b42c4e7a70b3797b5267591703b2f7a27c1f6","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"6a9382af7c6b649a7688f6feec2763d8407f71259cebaa1ee94a796cfbd533c0","controls.json":"bb320a5ba4ecf0255f44af748dc832f6ecbebd24642ba5603930e54e4911588c","esc_beads_v002~.pd_linux":"45b0ccf1160c81ac9904647eb7b99f4405008a846898bef7fb6fa6f6b9c28ab8","metadata.json":"9ee6a9610db1d1ee4624dd226a7e6ab67b4b2391294179678d4039a2722004ce"},{"BEADS.glsl":"0e4bc580a5f156e6f31cdeb1bac9134b4b4715f8a4842d81f3ad022ee84e59ad","BEADS.pd":"d5a4636f3109028b237f7db56f97e84495674d4c5aadfd71aa9a5c6e89590991","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"b4dd912d4d2ff1469d619ac59205ffa7ed8a49748b54e96374c86b243826fb1c","controls.json":"bb320a5ba4ecf0255f44af748dc832f6ecbebd24642ba5603930e54e4911588c","esc_beads_v002~.pd_linux":"45b0ccf1160c81ac9904647eb7b99f4405008a846898bef7fb6fa6f6b9c28ab8","metadata.json":"b0cd33a7e9a1c363308f94a313814b14a24ca102e44b39cf661121e09d44a8eb"},{"BEADS.glsl":"56647dcc25e4c5b22aca28f92c22e27a350246df0a022ff77a07beb0b7c45c58","BEADS.pd":"181b01b11abe112a0be23ed019b5653f452e54a18fc21f405c31d441d137a42d","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"9cbc4decf0fba4f92ebdfe8854fa666ee84fbc791c1cb73830320ac619ae6b87","controls.json":"67d85be0fd6931a72c22d1b8234fb233041c4f28cb52a8a91de33fb29405159b","esc_beads_v002~.pd_linux":"45b0ccf1160c81ac9904647eb7b99f4405008a846898bef7fb6fa6f6b9c28ab8","metadata.json":"6e7cef0298fc359a289ed78816fb39fb6567b1b89c96bbe9c6b3b6bad3c33173"},{"BEADS.glsl":"56647dcc25e4c5b22aca28f92c22e27a350246df0a022ff77a07beb0b7c45c58","BEADS.pd":"3c53187a97eafee775a23e2b09a88b015ac3e759ad4370edb912739f592eeaef","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"2eefbc0e804154debfde2453c8666e66f7540982146959c0e670b91bf17fc293","controls.json":"67d85be0fd6931a72c22d1b8234fb233041c4f28cb52a8a91de33fb29405159b","esc_beads_v003~.pd_linux":"69ac9d15162c33b67b44165d107064d7c1ee7e537d023039d6428e55228f032a","metadata.json":"705896d8f4d330ad84bf01c07db8b5dcf004d4b1873e1071819967684ce5e8cf"},{"BEADS.glsl":"56647dcc25e4c5b22aca28f92c22e27a350246df0a022ff77a07beb0b7c45c58","BEADS.pd":"5c830ac1b25b020eedb5b6f8deb481b9f107ac0d43dad902e4d1836017004ac8","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"5edcf30a7e1dbf1c47fddcf3dd41dc831dd75ce9f4d3e828c7a6f26f9580e451","controls.json":"dd27ef0197e8b4e4606c6992c646ad5c37c7057f941d8f43882124438dd75d97","esc_beads_v004~.pd_linux":"50ec047cba1d1ccfd2fdef98d148718f6c5547585fd01eb3953bc44595c865b1","metadata.json":"1551dfce89a2a0a6baf3099a8c259abf268e3fba95af1c9f30000c73a0541dac"},{"BEADS.glsl":"56647dcc25e4c5b22aca28f92c22e27a350246df0a022ff77a07beb0b7c45c58","BEADS.pd":"5f8020779b473708b02e8f97ba3c5d995fdefa286050116307cf7ff737981945","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"fc5041ca451d793125079c99d20ef63b434ac0fb7ad85f7e5d8f5a32363a93d8","controls.json":"8f32bf36da2ea13ed0627fdb2f84d6bd68aa6a3383cba17b1960723012fbfb79","esc_beads_v004~.pd_linux":"50ec047cba1d1ccfd2fdef98d148718f6c5547585fd01eb3953bc44595c865b1","metadata.json":"9e0a88efb15f2fab30199accc2100ee2cc3732131d40be3d41011a92aaaf9ff4"},{"BEADS.glsl":"56647dcc25e4c5b22aca28f92c22e27a350246df0a022ff77a07beb0b7c45c58","BEADS.pd":"ecae37f29ce9e5cc8fb066988a0a2c6a99e256e64f9447aa3421d87a4116c867","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"8712ee0c1f9ad1b3daab9fd4164a954a5ed8b67f913058c6c8e3f367f67b8378","controls.json":"5798e87ac8cd4d0f4fa973d2111cc9827a3dec36e2f6e4da9667be8cec651e72","esc_beads_v004~.pd_linux":"50ec047cba1d1ccfd2fdef98d148718f6c5547585fd01eb3953bc44595c865b1","metadata.json":"a35066364b2789d9662753826ec34c3866543053a6125e2a37758f3e154d8915"},{"BEADS.glsl":"56647dcc25e4c5b22aca28f92c22e27a350246df0a022ff77a07beb0b7c45c58","BEADS.pd":"2a84f4d9671534785e240c452ccca11840a369a5a0beb55c74ec2146c27a9410","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"4856fe49d91020fe2c3284ba7b8211107f7c96c8e6f4acf9ca3a37ea51cc319c","controls.json":"5798e87ac8cd4d0f4fa973d2111cc9827a3dec36e2f6e4da9667be8cec651e72","esc_beads_v004~.pd_linux":"50ec047cba1d1ccfd2fdef98d148718f6c5547585fd01eb3953bc44595c865b1","metadata.json":"015a16aaed1ef41d661087b741fdeafb0c9bbcfc885c19379563808d4e549b5b"},{"BEADS.glsl":"56647dcc25e4c5b22aca28f92c22e27a350246df0a022ff77a07beb0b7c45c58","BEADS.pd":"abb208352e4fc6eba9082138bd84a85cb662fa9414811bc3fb94aab16f1f41b7","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"5fc77338c08c971df70d5c708ce3e012871efc7064d4f6572e73fa00ff1fb9f0","controls.json":"3d97844d43e3d9d4db14ca3b053c6eb1e6c0c46c073b63e06fac22b6b2abe75f","esc_beads_v005~.pd_linux":"944538133ef92fe7cb222ea2044d26e1006d8fa10e620918af63da133f18e97d","metadata.json":"05461c0a528298707d9a4f8b99289d404d2c5e418a0e111a12346b45d87ca87e"},{"BEADS.glsl":"a2cd70341f8a93da0982e8f757a2dab80e8ae1900953e2eafe7527ed18f97b65","BEADS.pd":"97a0ec4d22d5c7aec022d112fd97a2193a650a0afafcfc8b7cac9106e4d6bb14","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"21d465b5ac788b59f50aa7413a7d2f416e4c1bc5b46f4a4191a76d5f97fbfb71","controls.json":"34bdc811555f0b3432f76844d15b4113f89b749ab9c2edd62265f6a92b69bf28","esc_beads_v006~.pd_linux":"0b4ba379e2296cfb739b48be0ff8416f3b02e443c29f7ba0289e98c872026314","metadata.json":"e5bf50be17e948afa352ca10e4444f0b23e01019c48d2e23f11554edecf4d043"},{"BEADS.glsl":"9b37d24dccd28d8fc129fc8ee4c818f58a73094d5983dc581337895570546e5d","BEADS.pd":"969bb33175ae4573310be2352d7b3cc2455e54e03b4f26842c48fa663c1e8d37","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"896cacf4bb50bfe2731a39bd9595f5ef7abfd690554b3397bd50bdab71b9e6e8","esc_beads_v007~.pd_linux":"84e44c5c58a23add412127a2713bc5b41a7fabb891731887e1a52fd70ea1126c","metadata.json":"65054e241d1c41287d9173f5d5f18e3af0af6dc3dc57f509a26852c0f2c3656f"},{"BEADS.glsl":"8083b647d90c0964536a5cafb358d7272ea31b978b6a274fbf91ef001fabadc6","BEADS.pd":"3153374061e7725d8d6106c4a75543a222992631745765b22e87aeb66f750e34","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"ab71853c70e66f29cf41e12ae3580311812853c11b54f6813cf3bf635d77982e","esc_beads_v008~.pd_linux":"c8e0ac1688331095ac3413a76537ff8b9e2e494e3440bd62ce0dd634b34eadb7","metadata.json":"1e73faf0f3803a3ee41975109dd20777c12c8007774deb28cfe905355857bc7f"},{"BEADS.glsl":"f374394281df329040d9c79fde2b1cb15e37b94f160ce208f4964f089ca16b48","BEADS.pd":"7b10de46dbf8e07ebe92ced02470ebe323958678015107828cbd2d927eed9fbb","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"ab71853c70e66f29cf41e12ae3580311812853c11b54f6813cf3bf635d77982e","esc_beads_v009~.pd_linux":"3775da1e4776ec9db70e9859c6165ef8d9c9086dcecdfe4f377bc7411c168ed9","metadata.json":"23973e597c30a3575df2c7d0b723e9b2036d3135dc459dcf0b92dbc56ce62111"},{"BEADS.glsl":"76438c920d941846ea04298df63b27ccb9d495c27ffb518612bf0b8032e9d3e1","BEADS.pd":"7b10de46dbf8e07ebe92ced02470ebe323958678015107828cbd2d927eed9fbb","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"ab71853c70e66f29cf41e12ae3580311812853c11b54f6813cf3bf635d77982e","esc_beads_v009~.pd_linux":"3775da1e4776ec9db70e9859c6165ef8d9c9086dcecdfe4f377bc7411c168ed9","metadata.json":"dd40befced851c258d1962ed16d4c3cf00e587a1939057bc97d63a1ee67f28e3"},{"BEADS.glsl":"4821773e2ef9fedf28a567bfcb7cdedc627d640eeb372ecd16ad78d696b375e3","BEADS.pd":"c1381967191c77359bbffd2843cd5f337af1396d7e0c7fc213fe78848242e8f7","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"c0c58aa01870f650b3ebe5e7927ad6b9eaa4b25cfd1deac3d9573b43e5195df1","esc_beads_v010~.pd_linux":"d8d55e149a0a47c55a69365f08b430da06c0c8d3f013b6c6da61dead71ed65cd","metadata.json":"42f60980de339a8291ac784f9a3b8ed7ac7ce68e414af89419b270c4e9ec9399"},{"BEADS.glsl":"a55c9e0a6264eb360e47bec2b68d0ecfebd1bbb5cd26e3cd83ed0acded1b9a81","BEADS.pd":"1478e1d64b473a02f98278e56092b644acabf59b0e12c6e7dc9cf2a1d369e3ea","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"591a9161046ff6eba44dddaa81943dc4e7117117027e4debe6700bd981ba4849","esc_beads_v011~.pd_linux":"dda906308fc176f21cf5b513ada1f13416764a2bc27bf4ade9eee4a62e72e307","metadata.json":"41053af39730e3ade0a63d18710e0655659730412bfe40dc661122818c56c2e7"},{"BEADS.glsl":"5bc68f390be3a172a7c7db56f5e4c1e9373c06958acd94a239c759e22dacddf6","BEADS.pd":"c9b722fb28fe88fa977ccb09d145a8999709782108ecad89e056718684ffd70b","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"591a9161046ff6eba44dddaa81943dc4e7117117027e4debe6700bd981ba4849","esc_beads_v012~.pd_linux":"8f9aa541b788c56802ea1bf5d236717f44948b937b34d1ba36aedaea9793008f","metadata.json":"bb49845ca604b54dd9ef17d43096d772af2ce117f63711f06ccb1f2d3c7190d0"},{"BEADS.glsl":"5bc68f390be3a172a7c7db56f5e4c1e9373c06958acd94a239c759e22dacddf6","BEADS.pd":"2d7ed5dc7d07baf8916d4f7fe12dbb90cb8afee317f4b36aa0e11fbd8492e8bf","LICENSE.txt":"3de887d78ffd5df626dc979cba849d64d444a466b340efd6710dab790e3f4946","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"c4e3e3fc4b4cdc86cae41b007840b97b96fe7859bdc850a0c55b7efabfdcdcf2","controls.json":"591a9161046ff6eba44dddaa81943dc4e7117117027e4debe6700bd981ba4849","esc_beads_v013~.pd_linux":"93f1d1efae0a07b2157b8078b80f53a0cad6ca31b4a12a401f31420f14983c63","metadata.json":"83577651d7e049547369b1d928955236aad20713360714be0b5356d18c1bde7e"}],"BUBBLER":[{"BUBBLER.glsl":"70adec46e006ed527d35cff28d5b7dfdb22f032de092288b2ed37cb83fa63fa6","BUBBLER.pd":"0cc873d580a2ec513bf1ef86f2f11332bb5d25000a966ea2af1617b1ba708b71","LICENSE.txt":"1f201ccb54e9220542f289f03d2a38a1c0e129e56098854a808189a93af9a0f5","PD-LICENSE.txt":"a552fb28d0392201422eea6811ef8a744da754adfa732da1779167ce01b19489","README.md":"3db6f2d93709d89e33c0aba07c9c2eb4555e47e6c28991c75774c013f35400e0","controls.json":"e4c66d47969e28925b687a6167afcc554525f3b2d2cecf18ea42a06480a9a2c3","esc_bubbler_v003~.pd_linux":"9df444ad20998e5d859fd93b7ad73b34718e1e415b5f89fd9e8a2dfd7ea6c53e","metadata.json":"bc0c86aaa2d6dc36572c830e4eb97c49e0d8714451805b18261b6154651ace7f"},{"BUBBLER.glsl":"29de5ab827171747ffdf0f63eb4f890d1ca5467f2531eada987617d03a36d5fe","BUBBLER.pd":"1d6773bea02d8d138d7f8cd4e183e678f7a1b84b41dceeb2c0dd44a0d4548114","LICENSE.txt":"1f201ccb54e9220542f289f03d2a38a1c0e129e56098854a808189a93af9a0f5","README.md":"3df6cd2d0037ab773e186045007437e4e7096872d45a4d8fe469f8593d12dc82","controls.json":"e4c66d47969e28925b687a6167afcc554525f3b2d2cecf18ea42a06480a9a2c3","esc_bubbler_v001~.pd_linux":"e13a1357ea9481fd1c27751ad09b855ba8c7d7c227bca8af718e58f39226ad9b","metadata.json":"e5d4a9525ca8c79754e6bedefc873ff93433b1386e66a733882b3c5a80083a51","preview.html":"4d46d70e71801912dc52b71cd7961d885f451a2682621cff58d9203051277060"},{"BUBBLER.glsl":"29de5ab827171747ffdf0f63eb4f890d1ca5467f2531eada987617d03a36d5fe","BUBBLER.pd":"c362b22d9107a5c935b3b200e4eb21203d84fae87e7d16ce233fe929a50e8ed6","LICENSE.txt":"1f201ccb54e9220542f289f03d2a38a1c0e129e56098854a808189a93af9a0f5","README.md":"2ac6c154d53db2960538b090a5aa6fecf19110d438cc9d7785ebc6dd76145f9c","controls.json":"e4c66d47969e28925b687a6167afcc554525f3b2d2cecf18ea42a06480a9a2c3","esc_bubbler_v002~.pd_linux":"4a4099808b8e9bc15239472c44b5f0bf20b6f4ae52043aeec3feaf14ef6cea2e","metadata.json":"8d5991f916a6e1551907eef415ba67b900d6080d9d555a09e1abd624d983e3bc","preview.html":"4d46d70e71801912dc52b71cd7961d885f451a2682621cff58d9203051277060"},{"BUBBLER.glsl":"593e4c0edcf3f3f4d72667546b13d4c349a14803bb168d76e50d47204977b979","BUBBLER.pd":"c362b22d9107a5c935b3b200e4eb21203d84fae87e7d16ce233fe929a50e8ed6","LICENSE.txt":"1f201ccb54e9220542f289f03d2a38a1c0e129e56098854a808189a93af9a0f5","README.md":"60d36375fbbda95873be103fce81e9e05d1454567fecaaaf553bf86b1c5b5d8d","controls.json":"e4c66d47969e28925b687a6167afcc554525f3b2d2cecf18ea42a06480a9a2c3","esc_bubbler_v002~.pd_linux":"4a4099808b8e9bc15239472c44b5f0bf20b6f4ae52043aeec3feaf14ef6cea2e","metadata.json":"147960a9aec047cd332ad168c71ae5796f6ddb5b6f8037364c3c0852a4081386","preview.html":"62f8139828b72bac0c8afd175ca265d7825375ad48c27e391bcf29ebc9d3e48c"},{"BUBBLER.glsl":"a237411e340a19b0c457947fa0de61d9a80dab0f5c751450987b00302fb3e3e7","BUBBLER.pd":"c362b22d9107a5c935b3b200e4eb21203d84fae87e7d16ce233fe929a50e8ed6","LICENSE.txt":"1f201ccb54e9220542f289f03d2a38a1c0e129e56098854a808189a93af9a0f5","README.md":"3c2dc61bc57400ebfa67549f5caf5c80b70884b227ef4a55725c04f1b2cbd1e5","controls.json":"e4c66d47969e28925b687a6167afcc554525f3b2d2cecf18ea42a06480a9a2c3","esc_bubbler_v002~.pd_linux":"4a4099808b8e9bc15239472c44b5f0bf20b6f4ae52043aeec3feaf14ef6cea2e","metadata.json":"0a108a48cb07132529fcbb95f667ac88bcf8551c11c36049418012217efe2df4","preview.html":"033f59fa19bd99690fc8fc822c691b2378203c73c5db82fdadd6f72f592e7501"},{"BUBBLER.glsl":"48edc6e3e05f6f5c109972cecea4501ad8e95afc8d5a2a5065129c56e45c2f1f","BUBBLER.pd":"c362b22d9107a5c935b3b200e4eb21203d84fae87e7d16ce233fe929a50e8ed6","LICENSE.txt":"1f201ccb54e9220542f289f03d2a38a1c0e129e56098854a808189a93af9a0f5","README.md":"1d759bea7d4e80999cfff4bf3ed7a890053e796131413514cc4ca089d1ca3a77","controls.json":"e4c66d47969e28925b687a6167afcc554525f3b2d2cecf18ea42a06480a9a2c3","esc_bubbler_v002~.pd_linux":"4a4099808b8e9bc15239472c44b5f0bf20b6f4ae52043aeec3feaf14ef6cea2e","metadata.json":"4b465eb9582ef8c6c73021e1e6c7352198f96cc00a43848f162a829ac65d0986","preview.html":"e4b79dd9795137b2eaa10796b35d69373d1d10fd4100a35469e2487b4f2d7d27"},{"BUBBLER.glsl":"70adec46e006ed527d35cff28d5b7dfdb22f032de092288b2ed37cb83fa63fa6","BUBBLER.pd":"0cc873d580a2ec513bf1ef86f2f11332bb5d25000a966ea2af1617b1ba708b71","LICENSE.txt":"1f201ccb54e9220542f289f03d2a38a1c0e129e56098854a808189a93af9a0f5","README.md":"3db6f2d93709d89e33c0aba07c9c2eb4555e47e6c28991c75774c013f35400e0","controls.json":"e4c66d47969e28925b687a6167afcc554525f3b2d2cecf18ea42a06480a9a2c3","esc_bubbler_v003~.pd_linux":"9df444ad20998e5d859fd93b7ad73b34718e1e415b5f89fd9e8a2dfd7ea6c53e","metadata.json":"e05fab294c8c246d6bb650b7ccdfa6f2dea206fc93688e3ccc84f25247120a49","preview.html":"c370130b50237703e84bc2058f83e8d3caae7cf912c216dfc986b66d63036713"}],"MIDIREVERB":[{"MIDIREVERB.glsl":"f6ad1ebcbff598cc0212e440d538551fa6f37b5d05ae2b4fc2d0253399cd92b5","MIDIREVERB.pd":"1c4988235a7b8d13f2d1d63f8ad9abb9ab9f257b69d08d00d4caa13015be7335","README.md":"664cde9fe1db86864f1f771197f9054bf3ae612d0269b1e76f2164b9a1fde74d","controls.json":"14aa35b61d8a756060d7bf48f01f19b1924f0ac64ccf43229e05d250bff79357","esc_midireverb_v002~.pd_linux":"f2262f0318638b5f83743ce5fa79726d3167d4187362c1181bab4cd405410873","metadata.json":"a9a56c49c5e81d1586231693a8de8ce6bf42af220692451201e3dd46fa786e45","program-names.mvtxt":"3301b04b1ca0a51e4688d63d45005d6018d823397746f0b0dded5f1411f7085a","roms/README.txt":"18a8d272f1fdfc2c1e7b201210134b63c7668f06f9df0181b08dd122626eed90"}]}
+let drive=null
+async function remember(value){
+ if(!window.indexedDB)return null
+ return new Promise(resolve=>{
+  const request=indexedDB.open('esc-s4-installer',1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('drives')
+  request.onerror=request.onblocked=()=>resolve(null)
+  request.onsuccess=()=>{
+   const db=request.result
+   try{
+    const tx=db.transaction('drives',value?'readwrite':'readonly')
+    const table=tx.objectStore('drives')
+    const op=value?table.put(value,'s4'):table.get('s4')
+    tx.oncomplete=()=>{db.close();resolve(op.result)}
+    tx.onabort=tx.onerror=()=>{db.close();resolve(null)}
+   }catch{db.close();resolve(null)}
+  }
+ }).catch(()=>null)
+}
+async function optional(fn){
+ try{return await fn()}catch(e){if(e.name==='NotFoundError')return null;throw e}
+}
+const child=(dir,key)=>optional(()=>dir.getDirectoryHandle(key))
+async function validate(root){
+ if(!await child(root,'PROJECTS')||!await child(root,'SAMPLES'))throw Error('Choose the top level of the S-4 drive with PROJECTS and SAMPLES.')
+}
+async function connect(action){
+ if(!window.showDirectoryPicker)throw Error('Use desktop Chrome or Edge, or download the ZIP.')
+ const opts={mode:action==='install'?'readwrite':'read'}
+ let root=drive
+ if(root&&action!=='change'){
+  try{
+   let grant=await root.queryPermission(opts)
+   if(grant==='prompt')grant=await root.requestPermission(opts)
+   if(grant==='granted'){await validate(root);return root}
+  }catch{drive=null}
+ }
+ root=await showDirectoryPicker({id:'s4-drive',mode:'readwrite'})
+ await validate(root)
+ drive=root
+ await remember(root)
+ return root
+}
+async function readFile(dir,name){
+ const h=await optional(()=>dir.getFileHandle(name))
+ if(!h)return null
+ const f=await h.getFile()
+ if(f.size>4194304)throw Error('Unexpected file size: '+name)
+ return new Uint8Array(await f.arrayBuffer())
+}
+async function inspect(dir,n){
+ const folder=n+'.torsoplugin'
+ const d=dir&&await child(dir,folder)
+ if(!d)return {label:'Not installed',mode:'new'}
+ if(await optional(()=>d.getFileHandle(n+'.clap')))return {label:'CLAP conflict · protected',mode:'protected'}
+ const current=Object.fromEntries(Object.entries(pack[n]).map(([p,v])=>[p,v[0]]))
+ const known=[current,...legacy[n]]
+ const got={}
+ for(const p of new Set(known.flatMap(x=>Object.keys(x)))){
+  let parent=d
+  const parts=p.split('/'),file=parts.pop()
+  for(const key of parts)if(parent)parent=await child(parent,key)
+  const b=parent&&await readFile(parent,file)
+  if(b)got[p]=await digest(b)
+ }
+ const match=known.find(k=>Object.keys(k).every(p=>got[p]===k[p])&&Object.keys(got).every(p=>p in k||got[p]===current[p]||(!(p in current)&&known.some(old=>old[p]===got[p]))))
+ if(!match)return {label:'Unrecognized · protected',mode:'protected'}
+ if(n==='MIDIREVERB'){
+  let missing=false
+  const romDir=await child(d,'roms')
+  for(const [p,[,hash]] of Object.entries(hashes)){
+   const b=romDir&&await readFile(romDir,p)
+   if(!b){missing=true;continue}
+   if(await digest(b)!==hash)return {label:'Different ROMs · protected',mode:'protected'}
+  }
+  if(missing)return {label:'Missing ROMs',mode:'update',got}
+ }
+ return match===current?{label:'Installed · 1.0',mode:'current',got}:{label:'Update available',mode:'update',got}
+}
+async function scan(root,passive=false){
+ const dir=await child(root,'PLUGINS'),states={}
+ for(const {name} of data){
+  if(passive&&(busy||drive!==root))return
+  try{states[name]=await inspect(dir,name)}catch(e){
+   if(e.name!=='TypeMismatchError')throw e
+   states[name]={mode:'protected',label:'Folder conflict'}
+  }
+ }
+ const enabled=!!await optional(()=>root.getFileHandle(flag))
+ if(passive&&(busy||drive!==root))return
+ for(const {name} of data)$('state-'+name).textContent=states[name].label
+ $('drive').textContent=root.name+' · Experimental mode '+(enabled?'on':'off')
+ return {states,enabled}
+}
+async function restore(){
+ const saved=await remember()
+ if(!saved||busy||drive)return
+ drive=saved
+ try{
+  if(await saved.queryPermission({mode:'read'})!=='granted')return
+  await validate(saved)
+  if(!busy&&drive===saved)await scan(saved,true)
+ }catch{if(drive===saved&&!busy)drive=null}
+}
+async function parentFor(root,path,create,created){
+ const parts=path.split('/'),name=parts.pop()
+ let dir=root
+ for(const p of parts){
+  let next=await child(dir,p)
+  if(!next){
+   if(!create)return {}
+   next=await dir.getDirectoryHandle(p,{create:true})
+   created.push([dir,p])
+  }
+  dir=next
+ }
+ return {dir,name}
+}
+async function save(dir,name,b){
+ const handle=await dir.getFileHandle(name,{create:true})
+ const writer=await handle.createWritable()
+ try{await writer.write(b);await writer.close()}catch(e){try{await writer.abort()}catch{}throw e}
+ if(await digest(await (await handle.getFile()).arrayBuffer())!==await digest(b))throw Error('Readback failed for '+name)
+}
+async function install(root,names){
+ if(names.includes('MIDIREVERB')&&!ready())throw Error('Three valid ROMs required.')
+ const {states,enabled}=await scan(root)
+ const skipped=names.filter(n=>states[n].mode==='protected')
+ const warning=skipped.length?' Protected: '+skipped.join(', ')+'.':''
+ const todo=names.filter(n=>['new','update'].includes(states[n].mode))
+ if(!todo.length&&(enabled||skipped.length===names.length))return (skipped.length===names.length?'No files changed.':'Already up to date.')+warning
+ const files=await payload(todo)
+ if(enabled)delete files[flag]
+ else if(!confirm('Enable experimental mode on '+root.name+' for USER plugins?'))return 'Cancelled.'
+ const changes=[],created=[],undo=[]
+ for(const [p,b] of Object.entries(files)){
+  const {dir,name}=await parentFor(root,p,false)
+  const before=dir?await readFile(dir,name):null
+  const hash=before?await digest(before):null
+  if(hash===await digest(b))continue
+  const [_,folder,...rel]=p.split('/')
+  const expected=folder?states[folder.split('.')[0]].got?.[rel.join('/')]:null
+  if((expected||null)!==hash)throw Error('Drive changed or file protected: '+p)
+  changes.push({p,b,before,hash})
+ }
+ const rank=p=>p===flag?3:p.endsWith('metadata.json')?2:p.endsWith('.pd')?1:0
+ changes.sort((a,b)=>rank(a.p)-rank(b.p))
+ const meter=$('progress')
+ meter.hidden=false;meter.max=changes.length||1;meter.value=0
+ try{
+  for(const change of changes){
+   const {p,b,hash}=change
+   const {dir,name}=await parentFor(root,p,true,created)
+   const now=await readFile(dir,name)
+   if((now?await digest(now):null)!==hash)throw Error('Drive changed during install.')
+   $('note').textContent=(p.split('/')[1]||'Experimental mode').split('.')[0]+' · '+(undo.length+1)+' / '+changes.length
+   undo.push({dir,name,...change})
+   await save(dir,name,b)
+   meter.value=undo.length
+  }
+  const after=await scan(root)
+  if(!after.enabled||todo.some(n=>after.states[n].mode!=='current'))throw Error('Final verification failed.')
+ }catch(e){
+  let failed=false
+  for(const {dir,name,before,b,hash} of undo.reverse()){
+   try{
+    const now=await readFile(dir,name),h=now?await digest(now):null
+    if(h===hash)continue
+    if(h!==await digest(b)&&now?.length!==0){failed=true;continue}
+    if(before)await save(dir,name,before)
+    else await dir.removeEntry(name)
+   }catch{failed=true}
+  }
+  for(const [dir,name] of created.reverse())try{await dir.removeEntry(name)}catch{failed=true}
+  throw Error((failed?'Rollback incomplete. Check PLUGINS before restarting. ':'Changes rolled back. ')+e.message)
+ }finally{meter.hidden=true}
+
+ return 'Verified. Eject the drive and restart the S-4.'+warning
+}
+
 async function run(action){
 if(!pack){$('note').textContent='Preview only. '+(action==='check'?'No drive accessed.':selected().join(' + ')+' selected. No files written.');return}
-if(busy||(!selected().length&&action!=='check'))return
-let names=selected(),msg='',written=0
+if(busy||(!selected().length&&['install','download'].includes(action)))return
+let names=selected(),msg=''
 busy=true;refresh();$('note').textContent='Working…'
 try{
 if(action==='download'){
@@ -366,31 +552,16 @@ a.href=URL.createObjectURL(await zip.generateAsync({type:'blob'}));a.download=na
 msg='ZIP prepared. Extract at the S-4 drive root. Keep existing folders.'
 return
 }
-if(!window.showDirectoryPicker)throw Error('Use desktop Chrome or Edge, or download the ZIP.')
-const root=await showDirectoryPicker({mode:action==='check'?'read':'readwrite'})
-const items=async dir=>{let s=new Set();for await(let k of dir.keys())s.add(k.toUpperCase());return s}
-let dirs=await items(root)
-if(!dirs.has('PROJECTS')||!dirs.has('SAMPLES'))throw Error('Choose the S-4 root with PROJECTS and SAMPLES.')
-const existing=dirs.has('PLUGINS')?await items(await root.getDirectoryHandle('PLUGINS')):new Set()
-const found=data.map(d=>d.name).filter(n=>existing.has(n+'.TORSOPLUGIN'))
-if(action==='check'){msg='Found: '+(found.join(', ')||'none of these plugins')+' · Experimental mode '+(dirs.has(flag.toUpperCase())?'on':'off');return}
-if(names.some(n=>found.includes(n)))throw Error('Already installed. Deselect existing plugins before continuing.')
-const entries=await payload(names)
-if(!confirm('Install '+names.join(', ')+' on '+root.name+' and enable experimental mode?')){msg='Cancelled.';return}
-for(let [p,b] of Object.entries(entries).sort(([a],[b])=>(a===flag?2:Number(a.endsWith('.pd')))-(b===flag?2:Number(b.endsWith('.pd'))))){
-if(p===flag&&dirs.has(flag.toUpperCase()))continue
-let dir=root,parts=p.split('/'),name=parts.pop()
-for(const part of parts)dir=await dir.getDirectoryHandle(part,{create:true})
-if((await items(dir)).has(name.toUpperCase()))throw Error('Existing file encountered. Stopped.')
-const handle=await dir.getFileHandle(name,{create:true})
-written++
-const writer=await handle.createWritable()
-await writer.write(b);await writer.close()
-if(await digest(await (await handle.getFile()).arrayBuffer())!==await digest(b))throw Error('Drive verification failed.')
+const root=await connect(action)
+if(action==='install')msg=await install(root,names)
+else{
+ const report=await scan(root)
+ const found=data.filter(d=>report.states[d.name].mode!=='new')
+ msg=found.length+' of 4 plugin folders found. See each effect for status.'
 }
-msg='Verified. Eject the drive and restart the S-4.'
-}catch(e){msg=(written?'Partial installation. Inspect PLUGINS before restarting. ':'')+(e.name==='AbortError'?'Cancelled.':e.message)}
+}catch(e){msg=e.name==='AbortError'?'Cancelled.':e.message}
 finally{busy=false;refresh();$('note').textContent=msg}
 }
-for(const id of ['install','download','check'])$(id).onclick=()=>run(id)
+for(const id of ['install','download','check','change'])$(id).onclick=()=>run(id)
+if(pack)restore()
 </script></body></html>
