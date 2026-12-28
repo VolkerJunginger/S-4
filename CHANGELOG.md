@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.27 — 2026-12-28
+
+- Automatic IPv4 link-local networking in USB Computer mode without Internet Sharing; preserved existing USB addressing and safe role transitions.
+- Stable S-4 tempo authority with filtered clock estimates; Sync to Incoming Audio aligns local monitoring to the shared global receive latency.
+- Independent direct Track 1–4 receivers and Bridge priority on the same track (including Source Off); removing a Bridge restores the saved direct source. Unique peer/channel rebind on source changes.
+- Natural source ordering shared by Launcher and Bridge; Main last within each peer. Change/Done remains responsive during background refresh.
+- Native SEND routing and simultaneous multi-stream receive/send, USB/Wi-Fi lifecycle, CPU and endurance tests qualified on hardware by the tester. Linux qualification: 134 tests passed, zero skips; reproducible ARM64 build passed.
+- Distribution version 0.2.27 packages the exact tested Launcher/daemon 0.2.27-dev.17 and LINK AUDIO BRIDGE 1.7.0-dev.6. No runtime rebuild or version-string changes. Updated English installation guide; prior PDF retained as reference. Individual hardware measurement values were not supplied.
+
 ## 0.2.26 — 2026-12-17
 
 - Independent LINK Tempo Sync and LINK Audio switches. Page 2 contains sync options; Audio Off hides the audio settings.
