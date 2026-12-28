@@ -6,42 +6,40 @@ Ableton Link tempo, transport and stereo audio over USB and Wi-Fi.
 Receive from Move or an original OP-1 running SYNC; send the S-4 main mix
 or individual tracks to Live.
 
-0.2.27 has passed hardware qualification; public distribution is being prepared. The current download remains 0.2.26.
-
 ## Installation download
 
-[Installation ZIP](downloads/LINK-AUDIO-BRIDGE-0.2.26-Install-EN.zip) ·
-[English PDF manual](manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf)
+[Installation ZIP](https://github.com/VolkerJunginger/S-4/releases/download/v0.2.27/LINK-AUDIO-BRIDGE-0.2.27-Install-EN.zip) ·
+[English PDF manual (0.2.26 reference)](manuals/LINK-AUDIO-BRIDGE-Manual-EN.pdf)
 
 The ZIP contains the adapted S4 Launcher and its dependencies, the Bridge
 plugin, Optional/FORCE for an existing Launcher 1.4.2.92 installation, one
-English installation and update guide, and the PDF manual. Required component
+English installation and update guide, and the previous PDF manual (0.2.26 reference; the current guide supersedes changed controls). Required component
 licences and the installer's integrity checks remain included.
 No development checkout is needed. Sources, build reports, the removal archive
 and duplicate instructions are excluded.
 
-Version: **Link 0.2.26 / Bridge 1.3**, **S-4 OS 2.2.0**. ARM, isolated Link Audio and host UI checks passed. Physical S-4 regression testing is pending.
+Version: **Link 0.2.27 (Launcher/daemon 0.2.27-dev.17) / Bridge 1.7.0-dev.6**, **S-4 OS 2.2.0**. ARM, isolated Link Audio and host UI checks passed. All manual Launcher/Bridge tests were reported passed by the hardware tester on 2026-12-28; individual measurements were not supplied. The release preserves the exact tested runtime bytes.
 
 - Independent LINK Tempo Sync and LINK Audio switches. Page 2 contains sync options; Audio Off hides the audio settings.
 - Receive Track 1–4 select sources independently. Missing selections stay saved. Bridge is the default.
-- All receivers share one Launcher latency, default 100 ms. Bridge 1.3 takes priority on its own track, including Source Off.
+- All receivers share one Launcher latency, default 100 ms. Bridge takes priority on its own track, including Source Off. Removing it restores the direct source.
 - The terminal updater backs up and replaces the complete native Bridge. Fully restart after updating.
-- The 13-page English manual documents the new controls and full USB-stick and terminal update procedures.
+- The new English installation guide documents USB-stick installation and current controls. The 0.2.26 PDF is retained as a reference only.
 
 ZIP SHA-256:
 
 ```
-6f24672d55a9bbaca180a24e5b92c5a68c615aeefa36b560cc287808c8e36be6
+91f5f66a7704a834c6b0ebe51a788f293aaeafd7139f85152910fbacba1b0bef
 ```
 
-[Browse source code](sources/README.md) · [Launcher integration patch](sources/launcher-patches/s4launcher-integration.patch) ·
-[Complete corresponding sources and dependency licences](sources/Link-0.2.26-Sources-EN.tar.gz).
+[Historical 0.2.26 source tree](sources/README.md) ·
+[Complete corresponding sources and dependency licences](https://github.com/VolkerJunginger/S-4/releases/download/v0.2.27/Link-0.2.27-Sources-EN.tar.gz).
 Checksums are retained in the repository’s SHA256SUMS file.
 
 ## Update an existing installation with a USB stick
 
 This procedure updates both the adapted Launcher/Link service and the Bridge
-plugin to Link 0.2.26 / Bridge 1.3. Link audio stops during the update. A computer,
+plugin to Link 0.2.27 (Launcher/daemon 0.2.27-dev.17) / Bridge 1.7.0-dev.6. Link audio stops during the update. A computer,
 a USB data cable and a separate FAT32 USB stick with a suitable adapter are needed.
 USER plugins must already be enabled. For a first installation, follow the
 [installation guide](https://volkerjunginger.github.io/S-4/#install).
@@ -51,7 +49,7 @@ USER plugins must already be enabled. For a first installation, follow the
 1. Save your S-4 project and back up your projects and samples. Note your Link
    connection, tempo, transport and audio settings so you can check them afterward.
 2. Download and fully extract the current installation ZIP. Use a fresh folder;
-   do not combine files from different releases. Read the included PDF manual.
+   do not combine files from different releases. Read the current README.html; the older PDF is a reference.
 3. Check your installed Launcher version. This package contains Launcher
    **1.4.2.92**. If the installed version is newer, stop and check compatibility;
    do not use FORCE to downgrade it.
@@ -126,6 +124,15 @@ USER plugins must already be enabled. For a first installation, follow the
   replaced at the correct PLUGINS path and fully restart the S-4. Do not change
   plugin files while the Bridge is loaded.
 
+## What's new in 0.2.27
+
+- USB Computer mode claims a conflict-checked IPv4 link-local address automatically. On Mac disable Internet Sharing and keep the S-4 USB network service enabled with IPv4 automatic. Prefer USB is sync only when audio is enabled.
+- Stabilized S-4 tempo publication and Sync to Incoming Audio (one monitoring peer, Tempo source Link, sync and audio enabled).
+- Natural source sorting, stable Change/Done interaction, exact-name source rebinding, restored direct reception after Bridge removal.
+- Global latency (100 ms default) can be changed in Launcher or Bridge; streams briefly reconnect. For native Track sends use SENDS ONLY on the destination where appropriate.
+
+[Changelog](CHANGELOG.md) · [Release notes](https://github.com/VolkerJunginger/S-4/releases/tag/v0.2.27)
+
 ## Licences
 
 The ESC_CODE software for LINK AUDIO BRIDGE, including the Link service and
@@ -142,7 +149,7 @@ GPL version 2 text.
   is used under its GPL version 2 or later terms.
 
 Third-party notices are included with the installation package and the
-[corresponding source archive](sources/Link-0.2.26-Sources-EN.tar.gz).
+[corresponding source archive](https://github.com/VolkerJunginger/S-4/releases/download/v0.2.27/Link-0.2.27-Sources-EN.tar.gz).
 The GPL notice above applies to software. The manual, website content and
 ESC_CODE logo are outside its scope.
 
