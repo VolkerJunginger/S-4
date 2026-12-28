@@ -1,0 +1,3 @@
+In the pinned ARM64 Linux container run:
+c++ -std=c++17 -pthread -O2 -fPIC -fvisibility=hidden -shared native/browser_host.cpp -ldl -o sample-browser.so
+The install script pins the distributed binary hash.

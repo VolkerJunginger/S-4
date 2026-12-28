@@ -262,9 +262,17 @@ o22IAAAAAElFTkSuQmCC" alt="ESC_CODE"></a>
 <div><h3>03 &nbsp; Restart</h3><p>Wait for copying to finish. Eject the drive safely, then power the S-4 off and on again.</p></div>
 <div><h3>04 &nbsp; Load</h3><p>Hold CTRL and press the effect slot button until USER is highlighted. Release CTRL, select a plugin and press △.</p></div></div>
 <p class="note">Check drive reads installation status. Install on S-4 skips current versions and updates recognized builds. Modified files are protected. Keep the drive connected until verification finishes. Only the drive handle is remembered by this browser.</p>
-<p class="note">CLOUDS and BEADS run as live effects. Loading samples in MATERIAL requires a separate Factory integration for OS 2.2.0. This USB installer does not install it.</p>
+<p class="note">CLOUDS and BEADS run as live effects. For MATERIAL sample loading, install the <a href="#samples">optional Sample Browser</a> separately.</p>
 <p class="note">The ZIP includes the experimental mode flag. If you include MIDIREVERB, the ZIP contains your own ROMs. Keep it private.</p></section>
-<!--SAMPLE-BROWSER-->
+<section id="samples"><h2>Sample Browser for CLOUDS &amp; BEADS</h2>
+<p>Optional extension for loading WAV files in MATERIAL. Live effects work without it. Requires S-4 OS 2.2.0 and <a href="https://github.com/desolationjones/s4launcher">S4 Launcher</a> 1.3.0 or later with Factory hook support. LINK is optional.</p>
+<div class="actions"><a class="button" download href="Sample-Browser-1.0.0.zip">Download Sample Browser</a><a download href="Sample-Browser-1.0.0-Source.zip">Source ZIP</a></div>
+<p class="note">Experimental · 1.0 · Separate USB stick required · Tested with a simulated device</p>
+<ol class="steps"><li>Install the effects first. Extract the Sample Browser ZIP and copy <b>apps</b> to the root of a separate FAT32 stick without s4diagnostics. Keep other apps.</li>
+<li>Connect the stick to the S-4 in USB host mode. In Launcher select <b>Install from USB → Sample Browser</b> and press HEXAGON. Wait for success.</li>
+<li>Remove the stick, start S-4 (factory) and load CLOUDS or BEADS in MATERIAL → USER. Press △ to load a WAV, then PLAY. Press □ to clear.</li></ol>
+<p class="note">The extension uses the Launcher’s existing hook mechanism. It checks Factory and Pd versions and leaves conflicting hooks untouched. Remove Sample Browser in Launcher before changing firmware, then restart Factory. An identical pre-existing standalone hook stays installed.</p></section>
+
 <section id="credits" class="credits"><h2>Credits &amp; source code</h2><p><a download href="S4-Plugins-1.0.0-Source.zip">Download all four source trees (ZIP)</a> · <a href="SHA256SUMS.txt">Checksums</a></p>
 <p>S-4 ports and interface by Volker Junginger / ESC_CODE. <a href="https://github.com/VolkerJunginger/S-4/tree/main/plugins/source">Source code ↗</a> · Built with Pure Data by Miller Puckette and contributors. BEADS uses JACK headers by Paul Davis, Jack O’Quin, Grame and contributors (LGPL 2.1 or later). Installation workflow inspired by <a href="https://slywriter.net/s4tools/#plugins">s4tools</a> by oneslywriter.</p>
 <p><b>CLOUDS &amp; BEADS</b> · <a href="https://github.com/pichenettes/eurorack">Mutable Instruments</a> and <a href="https://github.com/pichenettes/stmlib">stmlib</a> by Emilie Gillet (MIT). BEADS contributors include Frédéric Meslin and Oliver Rockstedt. Adapted CLOUDS artwork by Emilie Gillet, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>

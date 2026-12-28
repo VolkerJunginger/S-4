@@ -16,13 +16,24 @@ The installer checks all three locally before enabling installation. No ROMs are
 Keep any personal ZIP containing your ROMs private.
 
 Target S-4 OS 2.2.0. Back up your work before installing. The installer uses experimental mode.
-CLOUDS and BEADS support live effects in this package. The separate Factory integration for
-MATERIAL sample loading is not included. In desktop Chrome or Edge, select the S-4 drive once.
+CLOUDS and BEADS work as live effects without the optional extension below.
+In desktop Chrome or Edge, select the S-4 drive once.
 The browser remembers the drive if permitted. Install on S-4 skips current plugins,
 updates recognized older versions and protects unrecognized files. Keep the drive
 connected until verification completes. On a reported write failure the installer
 attempts to restore the previous files. Back up before installing. The USB procedure has been tested on
 a simulated drive. Physical verification of this release is pending.
+
+### Sample Browser 1.0.0 for CLOUDS and BEADS
+
+[Installation guide](https://volkerjunginger.github.io/S-4/plugins/#samples) · [Launcher package](https://volkerjunginger.github.io/S-4/plugins/Sample-Browser-1.0.0.zip) · [Source code](plugins/sample-browser/) · [Source ZIP](https://volkerjunginger.github.io/S-4/plugins/Sample-Browser-1.0.0-Source.zip) · [Checksums](plugins/SHA256SUMS.txt)
+
+This optional experimental extension enables WAV loading in MATERIAL on S-4 OS 2.2.0.
+It uses the existing Factory hook mechanism of [S4 Launcher](https://github.com/desolationjones/s4launcher)
+1.3.0 or later. LINK is optional. Use a separate FAT32 USB stick and the Launcher’s
+**Install from USB** menu. The browser installer only copies the effects.
+Installation and removal were tested with the Launcher package manager in a
+simulated environment. Physical verification is pending.
 
 ---
 
